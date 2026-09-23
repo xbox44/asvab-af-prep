@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Arial, sans-serif">
+  <rect width="720" height="300" fill="#f4f7fb"/>
+  <text x="24" y="34" fill="#041E42" font-size="18">One loop — series circuit</text>
+  <polyline points="90,80 630,80 630,220 90,220 90,80" fill="none" stroke="#041E42" stroke-width="3"/>
+  <line x1="90" y1="130" x2="90" y2="175" stroke="#f4f7fb" stroke-width="10"/>
+  <line x1="76" y1="138" x2="104" y2="138" stroke="#041E42" stroke-width="3"/>
+  <line x1="82" y1="162" x2="98" y2="162" stroke="#041E42" stroke-width="6"/>
+  <text x="112" y="158" fill="#041E42" font-size="16">12 V</text>
+  <polyline points="230,80 246,62 270,98 294,62 318,98 334,80" fill="none" stroke="#00308F" stroke-width="3"/>
+  <text x="250" y="54" fill="#041E42" font-size="18">4 Ω</text>
+  <polyline points="430,80 446,62 470,98 494,62 518,98 534,80" fill="none" stroke="#00308F" stroke-width="3"/>
+  <text x="450" y="54" fill="#041E42" font-size="18">8 Ω</text>
+</svg>

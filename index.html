@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AF ASVAB Prep</title>
+  <meta name="description" content="Unofficial ASVAB practice for Air Force enlistment: AFQT and technical subtests, with a debrief and a retest on weak topics.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AF ASVAB">
+  <meta name="theme-color" content="#041428">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/diagrams/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#/">
+      <img src="assets/diagrams/mark.svg" alt="">
+      <div>
+        <div class="brand-title">AF ASVAB Prep</div>
+        <span class="brand-sub">Unofficial enlistment study</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#/">Home</a>
+      <a href="#/exam/afqt/full">AFQT</a>
+      <a href="#/exam/technical/full">Technical</a>
+      <a href="#/subtests">Subtests</a>
+      <a href="#/progress">Mastery</a>
+      <a href="#/sources">Sources</a>
+    </nav>
+  </header>
+  <main id="view"></main>
+  <p class="disclaimer">Unofficial study aid. Not affiliated with, endorsed by, or a product of the U.S. Air Force, the Department of Defense, or the ASVAB Career Exploration Program. This app does not use official seals or insignia. Questions are original practice items, not ASVAB, PiCAT, or retired-form questions. A percent correct here is not an AFQT percentile and does not qualify you to enlist.</p>
+
+  <button type="button" class="honesty-fab" id="honesty-open" aria-haspopup="dialog" aria-controls="honesty-modal" aria-expanded="false">Test rules</button>
+  <div class="honesty-overlay" id="honesty-overlay" hidden>
+    <div class="honesty-modal" id="honesty-modal" role="dialog" aria-modal="true" aria-labelledby="honesty-title" tabindex="-1">
+      <div class="honesty-head">
+        <p class="kicker">Closed book when it counts</p>
+        <h2 id="honesty-title">How to use this app</h2>
+        <button type="button" class="honesty-close" id="honesty-close" aria-label="Close">Close</button>
+      </div>
+      <div class="honesty-body">
+        <p class="honesty-quote">Study here. Do not take it into the ASVAB, the PiCAT, or the confirmation test.</p>
+        <p>The enlistment ASVAB is a controlled test. Using this app to practice is the point. Using it, or any notes, during an official administration is cheating and can end an enlistment.</p>
+        <h3>Fair use</h3>
+        <ul>
+          <li>Drill here under exam conditions if you want them: no book, no calculator, scratch paper only.</li>
+          <li>Treat every score as practice. Only a proctored ASVAB produces an AFQT.</li>
+          <li>Read the timing and scoring notes. This app is a fixed form. The real CAT-ASVAB adapts.</li>
+        </ul>
+        <h3>Don’t</h3>
+        <ul>
+          <li>Open this app during the ASVAB, the PiCAT, or the proctored confirmation.</li>
+          <li>Copy, share, or reconstruct official test questions.</li>
+          <li>Tell a recruiter a practice percent is your AFQT.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="js/topics.js"></script>
+  <script src="js/bank.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

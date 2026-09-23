@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Arial, sans-serif">
+  <rect width="720" height="320" fill="#f4f7fb"/>
+  <text x="24" y="36" fill="#041E42" font-size="18">Class 1 lever — ideal, no friction</text>
+  <!-- beam: effort arm visually 3x the load arm -->
+  <line x1="80" y1="150" x2="560" y2="150" stroke="#041E42" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="440,150 416,196 464,196" fill="#00308F"/>
+  <line x1="416" y1="196" x2="464" y2="196" stroke="#041E42" stroke-width="3"/>
+  <text x="418" y="222" fill="#041E42" font-size="14">fulcrum</text>
+  <line x1="80" y1="96" x2="80" y2="142" stroke="#00308F" stroke-width="3"/>
+  <polygon points="80,166 72,146 88,146" fill="#00308F"/>
+  <text x="28" y="88" fill="#041E42" font-size="16">effort</text>
+  <rect x="536" y="86" width="48" height="40" fill="#041E42"/>
+  <text x="524" y="78" fill="#041E42" font-size="16">30 lb</text>
+  <line x1="80" y1="250" x2="440" y2="250" stroke="#526074" stroke-width="2"/>
+  <line x1="80" y1="242" x2="80" y2="258" stroke="#526074" stroke-width="2"/>
+  <line x1="440" y1="242" x2="440" y2="258" stroke="#526074" stroke-width="2"/>
+  <text x="230" y="242" fill="#041E42" font-size="16">6 ft</text>
+  <line x1="440" y1="250" x2="560" y2="250" stroke="#526074" stroke-width="2"/>
+  <line x1="560" y1="242" x2="560" y2="258" stroke="#526074" stroke-width="2"/>
+  <text x="478" y="274" fill="#041E42" font-size="16">2 ft</text>
+</svg>

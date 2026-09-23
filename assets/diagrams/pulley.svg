@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Arial, sans-serif">
+  <rect width="640" height="440" fill="#f4f7fb"/>
+  <text x="24" y="36" fill="#041E42" font-size="18">Movable pulley — two rope strands support the load</text>
+  <line x1="120" y1="78" x2="520" y2="78" stroke="#041E42" stroke-width="8"/>
+  <line x1="238" y1="78" x2="238" y2="200" stroke="#00308F" stroke-width="4"/>
+  <line x1="342" y1="78" x2="342" y2="200" stroke="#00308F" stroke-width="4"/>
+  <circle cx="290" cy="200" r="52" fill="#f4f7fb" stroke="#041E42" stroke-width="6"/>
+  <path d="M238 200 A 52 52 0 0 0 342 200" fill="none" stroke="#00308F" stroke-width="4"/>
+  <circle cx="290" cy="200" r="7" fill="#041E42"/>
+  <line x1="290" y1="252" x2="290" y2="300" stroke="#041E42" stroke-width="4"/>
+  <rect x="230" y="300" width="120" height="64" fill="#041E42"/>
+  <text x="258" y="338" fill="#F4F7FB" font-size="20">80 lb</text>
+  <text x="188" y="130" fill="#00308F" font-size="16">pull</text>
+  <text x="354" y="130" fill="#00308F" font-size="16">fixed</text>
+  <circle cx="342" cy="78" r="5" fill="#041E42"/>
+</svg>

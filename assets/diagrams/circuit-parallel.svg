@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Arial, sans-serif">
+  <rect width="720" height="340" fill="#f4f7fb"/>
+  <text x="24" y="34" fill="#041E42" font-size="18">Two branches — parallel circuit</text>
+  <!-- rails -->
+  <line x1="160" y1="80" x2="620" y2="80" stroke="#041E42" stroke-width="3"/>
+  <line x1="160" y1="260" x2="620" y2="260" stroke="#041E42" stroke-width="3"/>
+  <line x1="160" y1="80" x2="160" y2="120" stroke="#041E42" stroke-width="3"/>
+  <line x1="160" y1="200" x2="160" y2="260" stroke="#041E42" stroke-width="3"/>
+  <!-- battery -->
+  <line x1="146" y1="148" x2="174" y2="148" stroke="#041E42" stroke-width="3"/>
+  <line x1="152" y1="172" x2="168" y2="172" stroke="#041E42" stroke-width="6"/>
+  <text x="24" y="168" fill="#041E42" font-size="16">12 V</text>
+  <!-- branch 1 -->
+  <line x1="320" y1="80" x2="320" y2="110" stroke="#041E42" stroke-width="3"/>
+  <polyline points="320,110 304,128 336,146 304,164 336,182 320,200" fill="none" stroke="#00308F" stroke-width="3"/>
+  <line x1="320" y1="200" x2="320" y2="260" stroke="#041E42" stroke-width="3"/>
+  <text x="344" y="160" fill="#041E42" font-size="18">6 Ω</text>
+  <!-- branch 2 -->
+  <line x1="500" y1="80" x2="500" y2="110" stroke="#041E42" stroke-width="3"/>
+  <polyline points="500,110 484,128 516,146 484,164 516,182 500,200" fill="none" stroke="#00308F" stroke-width="3"/>
+  <line x1="500" y1="200" x2="500" y2="260" stroke="#041E42" stroke-width="3"/>
+  <text x="524" y="160" fill="#041E42" font-size="18">6 Ω</text>
+</svg>

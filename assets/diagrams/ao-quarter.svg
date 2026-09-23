@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="Arial, sans-serif">
+  <!-- correct: B — the quarter fills the missing northeast slice -->
+  <rect width="760" height="460" fill="#f4f7fb"/>
+  <text x="16" y="28" fill="#041E42" font-size="16">Pieces</text>
+  <!-- stimulus body missing NE, piece set aside -->
+  <path d="M90 120 L90 80 A40 40 0 1 1 130 120 Z" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <path d="M210 120 L210 80 A40 40 0 0 1 250 120 Z" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="70" y="190" fill="#041E42" font-size="20">A</text>
+  <path d="M90 300 L90 260 A40 40 0 1 1 130 300 Z" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <path d="M20 300 L20 260 A40 40 0 0 1 60 300 Z" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="250" y="190" fill="#041E42" font-size="20">B</text>
+  <circle cx="280" cy="300" r="40" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <path d="M280 300 L280 260 A40 40 0 0 1 320 300 Z" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="450" y="190" fill="#041E42" font-size="20">C</text>
+  <path d="M490 300 L490 260 A40 40 0 1 1 530 300 Z" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <path d="M490 300 L490 340 A40 40 0 0 1 450 300 Z" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="640" y="190" fill="#041E42" font-size="20">D</text>
+  <path d="M680 300 L680 260 A40 40 0 1 1 720 300 Z" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <path d="M720 260 A40 40 0 0 1 720 340 L680 340 L680 260 Z" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+</svg>

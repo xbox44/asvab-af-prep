@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Arial, sans-serif">
+  <!-- correct: D — square continues the bar off the short end -->
+  <rect width="760" height="420" fill="#f4f7fb"/>
+  <text x="16" y="28" fill="#041E42" font-size="16">Pieces</text>
+  <rect x="24" y="52" width="90" height="28" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <rect x="140" y="52" width="28" height="28" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="24" y="140" fill="#041E42" font-size="20">A</text>
+  <rect x="24" y="200" width="90" height="28" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <rect x="24" y="228" width="28" height="28" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="210" y="140" fill="#041E42" font-size="20">B</text>
+  <rect x="210" y="210" width="90" height="28" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <rect x="240" y="196" width="28" height="28" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="400" y="140" fill="#041E42" font-size="20">C</text>
+  <rect x="400" y="220" width="90" height="28" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <rect x="430" y="192" width="28" height="28" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+
+  <text x="590" y="140" fill="#041E42" font-size="20">D</text>
+  <rect x="560" y="210" width="90" height="28" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <rect x="650" y="210" width="28" height="28" fill="#9bb6d4" stroke="#041E42" stroke-width="3"/>
+</svg>

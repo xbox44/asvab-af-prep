@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+  <rect width="280" height="280" fill="#0C1C30"/>
+  <text x="16" y="36" fill="#8FB4E8" font-family="Arial Narrow, Arial, sans-serif" font-size="14" letter-spacing="2">LINE-SCORE WORK</text>
+  <g fill="none" stroke="#F4F7FB" stroke-width="3" stroke-linejoin="round">
+    <circle cx="70" cy="110" r="28"/>
+    <path d="M70 82 V68 M70 152 V138 M42 110 H28 M112 110 H98 M48 88 L38 78 M92 132 L102 142 M48 132 L38 142 M92 88 L102 78"/>
+    <path d="M150 90 H230 M190 90 V150"/>
+    <path d="M168 110 l10 -12 10 24 10 -24 10 24 10 -12"/>
+    <rect x="48" y="180" width="48" height="48"/>
+    <path d="M160 176 h36 v20 h-16 v28 h-20 z"/>
+    <path d="M210 176 h28 v48 h-28 z"/>
+  </g>
+  <g fill="#C5D0DC" font-family="Arial Narrow, Arial, sans-serif" font-size="13">
+    <text x="48" y="248">GS · EI · AS</text>
+    <text x="150" y="248">MC · AO</text>
+  </g>
+</svg>

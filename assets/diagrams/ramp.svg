@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Arial, sans-serif">
+  <rect width="760" height="360" fill="#f4f7fb"/>
+  <text x="24" y="32" fill="#041E42" font-size="18">Same crate, same height, friction ignored</text>
+  <line x1="40" y1="300" x2="720" y2="300" stroke="#041E42" stroke-width="3"/>
+  <!-- Ramp A steep -->
+  <polygon points="70,300 250,300 250,150" fill="#d6e2f0" stroke="#041E42" stroke-width="3"/>
+  <rect x="214" y="118" width="36" height="32" fill="#041E42"/>
+  <text x="120" y="330" fill="#041E42" font-size="18">Ramp A</text>
+  <line x1="258" y1="150" x2="258" y2="300" stroke="#526074" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="266" y="230" fill="#526074" font-size="14">height h</text>
+  <!-- Ramp B long -->
+  <polygon points="360,300 700,300 700,150" fill="#d6e2f0" stroke="#041E42" stroke-width="3"/>
+  <rect x="664" y="118" width="36" height="32" fill="#041E42"/>
+  <text x="500" y="330" fill="#041E42" font-size="18">Ramp B</text>
+  <text x="620" y="140" fill="#526074" font-size="14">height h</text>
+</svg>

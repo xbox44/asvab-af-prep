@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Arial, sans-serif">
+  <!-- correct: C — rectangle and square share an edge and the dots coincide -->
+  <rect width="760" height="440" fill="#f4f7fb"/>
+  <text x="16" y="28" fill="#041E42" font-size="16">Pieces — join the dots</text>
+  <rect x="24" y="48" width="84" height="56" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="108" cy="76" r="5" fill="#00308F"/>
+  <rect x="150" y="56" width="40" height="40" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="150" cy="76" r="5" fill="#00308F"/>
+
+  <text x="40" y="160" fill="#041E42" font-size="20">A</text>
+  <rect x="24" y="230" width="84" height="56" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="108" cy="258" r="5" fill="#00308F"/>
+  <rect x="46" y="176" width="40" height="40" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="66" cy="216" r="5" fill="#00308F"/>
+
+  <text x="224" y="160" fill="#041E42" font-size="20">B</text>
+  <rect x="208" y="230" width="84" height="56" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="292" cy="258" r="5" fill="#00308F"/>
+  <rect x="320" y="238" width="40" height="40" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="360" cy="258" r="5" fill="#00308F"/>
+
+  <text x="408" y="160" fill="#041E42" font-size="20">C</text>
+  <rect x="392" y="226" width="84" height="56" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <rect x="476" y="234" width="40" height="40" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="476" cy="254" r="6" fill="#00308F"/>
+
+  <text x="592" y="160" fill="#041E42" font-size="20">D</text>
+  <rect x="576" y="230" width="84" height="56" fill="#d6e4f5" stroke="#041E42" stroke-width="3"/>
+  <circle cx="660" cy="258" r="5" fill="#00308F"/>
+  <rect x="596" y="238" width="40" height="40" fill="#c5d4ea" stroke="#041E42" stroke-width="3"/>
+  <circle cx="596" cy="258" r="5" fill="#00308F"/>
+</svg>

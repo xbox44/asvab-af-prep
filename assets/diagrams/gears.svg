@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Arial, sans-serif">
+  <rect width="720" height="420" fill="#f4f7fb"/>
+  <text x="24" y="32" fill="#041E42" font-size="18">External gears — the small gear drives the large gear</text>
+  <g fill="none" stroke="#041E42" stroke-width="8">
+    <circle cx="130" cy="210" r="32"/>
+    <circle cx="290" cy="210" r="128"/>
+  </g>
+  <circle cx="130" cy="210" r="5" fill="#041E42"/>
+  <circle cx="290" cy="210" r="7" fill="#041E42"/>
+  <!-- small gear, clockwise: the top of the gear moves to the right -->
+  <path d="M108 172 A 40 40 0 0 1 158 186" fill="none" stroke="#00308F" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="166,178 148,176 156,198" fill="#00308F"/>
+  <!-- large gear, counterclockwise: the top of the gear moves to the left -->
+  <path d="M390 110 A 120 120 0 0 0 210 100" fill="none" stroke="#00308F" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="200,108 222,88 226,116" fill="#00308F"/>
+  <text x="70" y="390" fill="#041E42" font-size="18">10 teeth · clockwise</text>
+  <text x="250" y="390" fill="#041E42" font-size="18">40 teeth</text>
+</svg>

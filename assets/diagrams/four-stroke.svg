@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" font-family="Arial, sans-serif">
+  <rect width="960" height="320" fill="#f4f7fb"/>
+  <text x="16" y="28" fill="#526074" font-size="14">Arrow in: mixture entering. Arrow out: exhaust leaving. Bolt: ignition. Solid caps: valves closed.</text>
+  <!-- Panel 1 intake: left valve open, arrow down, piston low -->
+  <g transform="translate(16,48)">
+    <text x="70" y="20" fill="#041E42" font-size="16">Panel 1</text>
+    <rect x="70" y="48" width="80" height="140" fill="#fff" stroke="#041E42" stroke-width="3"/>
+    <rect x="78" y="140" width="64" height="30" fill="#00308F"/>
+    <rect x="78" y="36" width="22" height="12" fill="#f4f7fb" stroke="#041E42"/>
+    <rect x="120" y="36" width="22" height="12" fill="#041E42"/>
+    <polygon points="89,64 84,46 94,46" fill="#1f7a4d"/>
+    <line x1="89" y1="28" x2="89" y2="46" stroke="#1f7a4d" stroke-width="3"/>
+  </g>
+  <!-- Panel 2 compression: both closed, piston high -->
+  <g transform="translate(250,48)">
+    <text x="70" y="20" fill="#041E42" font-size="16">Panel 2</text>
+    <rect x="70" y="48" width="80" height="140" fill="#fff" stroke="#041E42" stroke-width="3"/>
+    <rect x="78" y="56" width="64" height="30" fill="#00308F"/>
+    <rect x="78" y="36" width="22" height="12" fill="#041E42"/>
+    <rect x="120" y="36" width="22" height="12" fill="#041E42"/>
+  </g>
+  <!-- Panel 3 power: both closed, piston low, spark -->
+  <g transform="translate(484,48)">
+    <text x="70" y="20" fill="#041E42" font-size="16">Panel 3</text>
+    <rect x="70" y="48" width="80" height="140" fill="#fff" stroke="#041E42" stroke-width="3"/>
+    <rect x="78" y="140" width="64" height="30" fill="#00308F"/>
+    <rect x="78" y="36" width="22" height="12" fill="#041E42"/>
+    <rect x="120" y="36" width="22" height="12" fill="#041E42"/>
+    <polyline points="110,78 118,96 106,96 116,118" fill="none" stroke="#C47B00" stroke-width="3"/>
+  </g>
+  <!-- Panel 4 exhaust: right valve open, arrow up, piston high -->
+  <g transform="translate(718,48)">
+    <text x="70" y="20" fill="#041E42" font-size="16">Panel 4</text>
+    <rect x="70" y="48" width="80" height="140" fill="#fff" stroke="#041E42" stroke-width="3"/>
+    <rect x="78" y="56" width="64" height="30" fill="#00308F"/>
+    <rect x="78" y="36" width="22" height="12" fill="#041E42"/>
+    <rect x="120" y="36" width="22" height="12" fill="#f4f7fb" stroke="#041E42"/>
+    <polygon points="131,30 126,46 136,46" fill="#9b3a3a"/>
+    <line x1="131" y1="46" x2="131" y2="64" stroke="#9b3a3a" stroke-width="3"/>
+  </g>
+</svg>
