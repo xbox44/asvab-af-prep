@@ -39,10 +39,46 @@ window.TOPICS = {
 };
 
 window.MAGE = [
-  { id: "M", name: "Mechanical", parts: "Arithmetic Reasoning, Auto & Shop, Mechanical Comprehension, and Verbal Expression (Word Knowledge + Paragraph Comprehension)" },
-  { id: "A", name: "Administrative", parts: "Mathematics Knowledge and Verbal Expression" },
-  { id: "G", name: "General", parts: "Arithmetic Reasoning and Verbal Expression" },
-  { id: "E", name: "Electronics", parts: "Arithmetic Reasoning, Electronics Information, General Science, and Mathematics Knowledge" }
+  {
+    id: "M",
+    name: "Mechanical",
+    parts: "Arithmetic Reasoning, Auto & Shop, Mechanical Comprehension, and Verbal Expression (Word Knowledge + Paragraph Comprehension)",
+    inputs: [
+      { id: "ar", label: "Arithmetic Reasoning", topics: ["ar"] },
+      { id: "as", label: "Auto & Shop", topics: ["auto", "shop"] },
+      { id: "mc", label: "Mechanical Comprehension", topics: ["mc"] },
+      { id: "ve", label: "Verbal Expression", topics: ["wk", "pc"] }
+    ]
+  },
+  {
+    id: "A",
+    name: "Administrative",
+    parts: "Mathematics Knowledge and Verbal Expression",
+    inputs: [
+      { id: "ve", label: "Verbal Expression", topics: ["wk", "pc"] },
+      { id: "mk", label: "Mathematics Knowledge", topics: ["mk"] }
+    ]
+  },
+  {
+    id: "G",
+    name: "General",
+    parts: "Arithmetic Reasoning and Verbal Expression",
+    inputs: [
+      { id: "ve", label: "Verbal Expression", topics: ["wk", "pc"] },
+      { id: "ar", label: "Arithmetic Reasoning", topics: ["ar"] }
+    ]
+  },
+  {
+    id: "E",
+    name: "Electronics",
+    parts: "Arithmetic Reasoning, Electronics Information, General Science, and Mathematics Knowledge",
+    inputs: [
+      { id: "ar", label: "Arithmetic Reasoning", topics: ["ar"] },
+      { id: "mk", label: "Mathematics Knowledge", topics: ["mk"] },
+      { id: "ei", label: "Electronics Information", topics: ["ei"] },
+      { id: "gs", label: "General Science", topics: ["gs"] }
+    ]
+  }
 ];
 
 window.FACTS = {
@@ -53,6 +89,84 @@ window.FACTS = {
   afqtPage: "https://www.airforce.com/asvab",
   catPage: "https://www.officialasvab.com/applicants/what-to-expect/",
   scorePage: "https://www.officialasvab.com/applicants/cat-asvab/"
+};
+
+// Line scores from DAFECD, 31 October 2025, Attachment 4 (MAGE percentiles).
+// A composite shared by several jobs is one gate with a level per minimum.
+window.CAREERS = {
+  asOf: "31 October 2025",
+  directory: "Department of the Air Force Enlisted Classification Directory, Attachment 4",
+  sourceUrl: "https://tmd.texas.gov/Data/Sites/1/media/tmd-jobs/ang-dsg-vacancy/fy26/quarter-1/5763-dafecd--31-october-25-v2.5-final.pdf",
+  tracks: [
+    {
+      id: "flight",
+      name: "Flight crew",
+      summary: "Enlisted aircrew. Mobility and special-mission flying jobs share a Mechanical minimum. Multi-domain aircrew uses Electronics. Executive airlift needs Mechanical and Administrative together, and the major command sets hiring.",
+      jobs: [
+        {
+          afsc: "1A1X2",
+          title: "Mobility Force Aviator",
+          detail: "Loadmaster, boom operator, and flight engineer on mobility aircraft",
+          gates: [{ id: "M", min: 60 }]
+        },
+        {
+          afsc: "1A1X3",
+          title: "Special Mission Aviator",
+          detail: "Flight engineer, loadmaster, and aerial gunner on special-mission aircraft",
+          gates: [{ id: "M", min: 60 }]
+        },
+        {
+          afsc: "1A1X4",
+          title: "Multi-Domain Operations Aviator",
+          detail: "Airborne mission systems, sensors, and battle management",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "1A1X8",
+          title: "Executive Mission Aviator",
+          detail: "Executive airlift crew. The major command sets who can be hired",
+          gates: [{ id: "M", min: 60 }, { id: "A", min: 50 }]
+        }
+      ]
+    },
+    {
+      id: "avionics",
+      name: "Avionics",
+      summary: "Flightline integrated avionics uses an Electronics minimum of 65. The avionics test station uses 70.",
+      jobs: [
+        {
+          afsc: "2A3X4",
+          title: "Fighter Aircraft Integrated Avionics",
+          detail: "A-10, U-2, F-15, and F-16 avionics",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A3X5",
+          title: "Advanced Fighter Aircraft Integrated Avionics",
+          detail: "F-22 and F-35 avionics",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A9X4",
+          title: "Heavy Aircraft Integrated Avionics",
+          detail: "Airlift, bomber, tanker, vertical-lift, and special-mission avionics",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A2X1",
+          title: "MHU-139 Electrical, Environmental and Avionics Technician",
+          detail: "Communication, navigation, and mission systems on the MHU-139",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A0X1",
+          title: "Avionics Test Station, Components, and Electronic Warfare Systems",
+          detail: "Bench test stations, avionics components, and electronic warfare systems",
+          gates: [{ id: "E", min: 70 }]
+        }
+      ]
+    }
+  ]
 };
 
 window.STUDY_NOTES = {

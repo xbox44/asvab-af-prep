@@ -88,4 +88,47 @@ Engine.commitExam(state, strong);
 var still = Engine.plan("afqt", "repair", null, state);
 if (still.topics.some(function (t) { return t.id === "ar"; })) fail("on-track subtest leaked into weak areas");
 
+state = Engine.reset();
+var before = JSON.stringify(state.mastery);
+var emptySnap = Engine.careerSnapshot(state);
+if (JSON.stringify(state.mastery) !== before) fail("snapshot wrote mastery");
+if (emptySnap.tracks.length !== 2) fail("career tracks");
+var flight = emptySnap.tracks[0];
+var mech = flight.gates.filter(function (g) { return g.id === "M"; })[0];
+if (!mech || mech.levels[0].min !== 60 || mech.status !== "empty" || mech.practice !== null) fail("mechanical 60 empty");
+if (!mech.levels[0].jobs.some(function (j) { return j.afsc === "1A1X2"; })) fail("mobility force aviator");
+var admin = flight.gates.filter(function (g) { return g.id === "A"; })[0];
+var ema = admin.levels[0].jobs.filter(function (j) { return j.afsc === "1A1X8"; })[0];
+if (!ema || ema.also.join(" ").indexOf("Mechanical 60") < 0) fail("executive aviator also needs mechanical");
+var avionics = emptySnap.tracks[1];
+if (avionics.gates.length !== 1 || avionics.gates[0].id !== "E") fail("avionics share electronics");
+var mins = avionics.gates[0].levels.map(function (l) { return l.min; }).join(",");
+if (mins !== "65,70") fail("avionics minimums " + mins);
+if (!avionics.gates[0].levels[1].jobs.some(function (j) { return j.afsc === "2A0X1"; })) fail("test station");
+
+["wk", "pc", "ar", "mk", "gs", "ei", "auto", "shop", "mc"].forEach(function (topic) {
+  var examName = ["gs", "ei", "auto", "shop", "mc"].indexOf(topic) >= 0 ? "technical" : "afqt";
+  var sec = Engine.startExam(state, examName, "section", topic);
+  sec.questions.forEach(function (q, i) { sec.answers[i] = q.answer; });
+  Engine.commitExam(state, sec);
+});
+var readySnap = Engine.careerSnapshot(state);
+var readyE = readySnap.tracks[1].gates[0];
+if (readyE.status !== "ready") fail("electronics should be ready, got " + readyE.status);
+if (readySnap.tracks[0].gates.filter(function (g) { return g.id === "M"; })[0].status !== "ready") {
+  fail("mechanical should be ready");
+}
+var onlyShop = Engine.reset();
+var shop = Engine.startExam(onlyShop, "technical", "section", "shop");
+shop.questions.forEach(function (q, i) { shop.answers[i] = q.answer; });
+Engine.commitExam(onlyShop, shop);
+var partial = Engine.careerSnapshot(onlyShop);
+var partialM = partial.tracks[0].gates.filter(function (g) { return g.id === "M"; })[0];
+if (partialM.status !== "partial") fail("shop alone should leave mechanical partial");
+if (partialM.practice != null) fail("partial mechanical should not average a finished input");
+if (partialM.startedPractice == null) fail("shop should move mechanical practice");
+var asInput = partialM.inputs.filter(function (input) { return input.id === "as"; })[0];
+if (asInput.complete) fail("auto and shop both required");
+if (!partialM.gap || partialM.gap.id !== "auto") fail("partial auto and shop should drill auto, got " + (partialM.gap && partialM.gap.id));
+
 print("smoke ok " + window.BANK.length + " items, repair " + repair.questions.length);

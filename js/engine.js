@@ -459,6 +459,132 @@
     save(state);
   }
 
+  function topicMetaMap() {
+    const map = {};
+    ["afqt", "technical"].forEach((exam) => {
+      topicsFor(exam).forEach((topic) => {
+        map[topic.id] = { ...topic, exam };
+      });
+    });
+    return map;
+  }
+
+  function careerSnapshot(state) {
+    const catalog = global.CAREERS;
+    const mage = global.MAGE || [];
+    const byCode = {};
+    mage.forEach((row) => { byCode[row.id] = row; });
+    const meta = topicMetaMap();
+    const pass = spec("afqt").pass;
+    const masteryBag = state.mastery || {};
+
+    function peek(id) {
+      const row = masteryBag[id];
+      const seen = row && row.seen ? row.seen : 0;
+      return { seen, p: seen ? row.p : null };
+    }
+
+    function measure(comp) {
+      const inputs = comp.inputs.map((input) => {
+        const topics = input.topics.map((id) => {
+          const topic = meta[id];
+          const score = peek(id);
+          return {
+            id,
+            label: topic.label,
+            short: topic.short,
+            exam: topic.exam,
+            seen: score.seen,
+            p: score.p
+          };
+        });
+        const measuredTopics = topics.filter((topic) => topic.seen > 0);
+        const complete = topics.length > 0 && measuredTopics.length === topics.length;
+        const p = measuredTopics.length
+          ? measuredTopics.reduce((sum, topic) => sum + topic.p, 0) / measuredTopics.length
+          : null;
+        return {
+          id: input.id,
+          label: input.label,
+          topics,
+          p,
+          complete,
+          measured: measuredTopics.length
+        };
+      });
+      const completeInputs = inputs.filter((input) => input.complete);
+      const startedInputs = inputs.filter((input) => input.measured);
+      const practice = completeInputs.length
+        ? completeInputs.reduce((sum, input) => sum + input.p, 0) / completeInputs.length
+        : null;
+      const startedPractice = startedInputs.length
+        ? startedInputs.reduce((sum, input) => sum + input.p, 0) / startedInputs.length
+        : null;
+      const allTopics = inputs.flatMap((input) => input.topics);
+      const below = allTopics
+        .filter((topic) => topic.seen && topic.p < pass - 1e-9)
+        .sort((a, b) => a.p - b.p);
+      const partialMissing = inputs.flatMap((input) => (
+        input.measured && !input.complete ? input.topics.filter((topic) => !topic.seen) : []
+      ));
+      const missing = allTopics.filter((topic) => !topic.seen);
+      const gap = below[0] || partialMissing[0] || missing[0] || null;
+      let status = "empty";
+      if (allTopics.length && allTopics.every((topic) => topic.seen && topic.p >= pass - 1e-9)) status = "ready";
+      else if (allTopics.some((topic) => topic.seen)) status = missing.length ? "partial" : "short";
+      return {
+        id: comp.id,
+        name: comp.name,
+        inputs,
+        practice,
+        startedPractice,
+        status,
+        gap,
+        measuredInputs: completeInputs.length,
+        inputCount: inputs.length
+      };
+    }
+
+    const measured = {};
+    mage.forEach((comp) => { measured[comp.id] = measure(comp); });
+
+    const tracks = catalog.tracks.map((track) => {
+      const gates = [];
+      const index = {};
+      track.jobs.forEach((job) => {
+        job.gates.forEach((gate) => {
+          if (!index[gate.id]) {
+            index[gate.id] = { ...measured[gate.id], levels: [] };
+            gates.push(index[gate.id]);
+          }
+          const group = index[gate.id];
+          let level = group.levels.find((row) => row.min === gate.min);
+          if (!level) {
+            level = { min: gate.min, jobs: [] };
+            group.levels.push(level);
+          }
+          level.jobs.push({
+            afsc: job.afsc,
+            title: job.title,
+            detail: job.detail,
+            also: job.gates
+              .filter((other) => other.id !== gate.id)
+              .map((other) => `${byCode[other.id].name} ${other.min}`)
+          });
+        });
+      });
+      return { id: track.id, name: track.name, summary: track.summary, gates };
+    });
+
+    return {
+      asOf: catalog.asOf,
+      directory: catalog.directory,
+      sourceUrl: catalog.sourceUrl,
+      pass,
+      tracks
+    };
+  }
+
   function readiness(state, exam) {
     const list = topicMasteryList(state, exam);
     const totalSeen = list.reduce((s, t) => s + t.seen, 0);
@@ -484,6 +610,7 @@
     STUDY_N,
     load, save, reset, bank, byId, topicsFor, spec, plan,
     startExam, grade, commitExam, studyDeck, recordStudy,
-    topicMasteryList, weakTopics, workList, readiness, attempts, scramble, shuffle
+    topicMasteryList, weakTopics, workList, readiness, attempts, scramble, shuffle,
+    careerSnapshot
   };
 })(window);

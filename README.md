@@ -32,6 +32,24 @@ From [airforce.com/asvab](https://www.airforce.com/asvab), as reviewed for this 
 - Retest: one month, then another month, then six months
 - Job matching uses **MAGE** composites (Mechanical, Administrative, General, Electronics). The subtests in each composite are listed in the app. The page does not publish a raw-score formula.
 
+## Flight crew and avionics
+
+The home screen, the results page, and the mastery page track two enlisted paths. The minimums are MAGE percentiles from the Department of the Air Force Enlisted Classification Directory, 31 October 2025, Attachment 4.
+
+Flight crew:
+
+- **1A1X2** Mobility Force Aviator (loadmaster, boom operator, flight engineer): Mechanical **60**
+- **1A1X3** Special Mission Aviator: Mechanical **60**
+- **1A1X4** Multi-Domain Operations Aviator: Electronics **65**
+- **1A1X8** Executive Mission Aviator: Mechanical **60** and Administrative **50**. The major command sets hiring.
+
+Avionics:
+
+- **2A3X4** Fighter Aircraft Integrated Avionics, **2A3X5** Advanced Fighter Aircraft Integrated Avionics, **2A9X4** Heavy Aircraft Integrated Avionics, and **2A2X1** MHU-139 Electrical, Environmental and Avionics Technician: Electronics **65**
+- **2A0X1** Avionics Test Station, Components, and Electronic Warfare Systems: Electronics **70**
+
+The bar next to each minimum is running practice on the subtests that feed that composite, filled toward the 70% drill target. Auto and Shop are averaged as Auto & Shop. Word Knowledge and Paragraph Comprehension are averaged as Verbal Expression. A recruiter applies the directory in force on the day you join. The percentile itself comes from a proctored ASVAB.
+
 Scored CAT-ASVAB counts and clocks (without tryout items) are from [officialasvab.com](https://www.officialasvab.com/applicants/what-to-expect/). Confirm the live table before test day. A recruiter applies the standard in force when you join.
 
 ## On your phone

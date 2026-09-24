@@ -163,6 +163,8 @@ def main() -> None:
         home = cdp.eval("document.body.innerText")
         print("--- HOME ---")
         print(home[:1800])
+        if "Mobility Force Aviator" not in home or "Avionics Test Station" not in home or "Mechanical" not in home:
+            raise SystemExit("home missing flight crew and avionics line scores")
         overflow = cdp.eval("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
         print("desktop overflow", overflow)
         cdp.shot("home-desktop.png")
@@ -222,6 +224,9 @@ def main() -> None:
         print(summary)
         if "study target" not in summary.lower() or "of 12 correct" not in summary.lower():
             raise SystemExit("results page did not render: " + str(cdp.eval("location.hash")))
+        full_result = cdp.eval("document.querySelector('main').innerText")
+        if "Word Knowledge" not in full_result or "Mechanical" not in full_result or "60" not in full_result:
+            raise SystemExit("results missing line-score progress")
         cdp.shot("results-desktop.png")
 
         cdp.eval("document.querySelector('a[href=\"#/study\"]').click()")

@@ -149,6 +149,16 @@ h3 { font-size: 1.15rem; margin: 16px 0 8px; }
 .muted { color: var(--muted); }
 .fine { font-size: 0.92rem; color: var(--muted); }
 
+.opening {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+.opening .hero-copy { grid-column: 1; grid-row: 1; }
+.opening .hero-photo { grid-column: 2; grid-row: 1; }
+.opening .standards { grid-column: 1 / -1; margin: 0; }
 .hero {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -310,6 +320,43 @@ h3 { font-size: 1.15rem; margin: 16px 0 8px; }
   padding: 14px 16px;
   margin: 12px 0;
 }
+
+.track h3 { margin-top: 0; text-transform: uppercase; }
+.gate {
+  padding: 12px 0;
+  border-top: 1px solid #d5dee8;
+}
+.track .gate:first-of-type { border-top: 0; }
+.gate-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.std-mins { display: flex; gap: 14px; flex: 0 0 auto; }
+.std-min { text-align: left; min-width: 4.2rem; }
+.std-min b {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  line-height: 0.85;
+  letter-spacing: 0.03em;
+}
+.std-min span {
+  font-family: var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--blue);
+}
+.gate .bar { margin: 8px 0; }
+.gate-jobs { list-style: none; margin: 8px 0 0; padding: 0; }
+.gate-jobs li { margin: 0 0 6px; }
+.gate-jobs strong {
+  font-family: var(--font-ui);
+  letter-spacing: 0.04em;
+}
+.gate.ready { box-shadow: inset 3px 0 0 var(--green); }
+.gate.short, .gate.partial { box-shadow: inset 3px 0 0 var(--amber); }
 
 .topic-list { display: grid; gap: 8px; }
 .topic-row {
@@ -548,9 +595,18 @@ th {
 }
 
 @media (max-width: 860px) {
-  .hero, .exam-shell, .score-hero, .exam-card, .grid-2, .grid-stats, .cycle, .figure-row {
+  .opening, .hero, .exam-shell, .score-hero, .exam-card, .grid-2, .grid-stats, .cycle, .figure-row {
     grid-template-columns: 1fr;
   }
+  .opening .hero-copy, .opening .hero-photo, .opening .standards {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .opening .hero-copy { order: 1; }
+  .opening .standards { order: 2; }
+  .opening .hero-photo { order: 3; min-height: 200px; }
+  .gate-top { flex-direction: column; align-items: flex-start; }
+  .std-min { text-align: left; }
   .exam-side { position: static; max-height: none; }
   .app-header { flex-direction: column; align-items: flex-start; }
   .topic-row, .subtest-row { grid-template-columns: 1fr; }
@@ -607,7 +663,7 @@ th {
         <ul>
           <li>Open this app during the ASVAB, the PiCAT, or the proctored confirmation.</li>
           <li>Copy, share, or reconstruct official test questions.</li>
-          <li>Tell a recruiter a practice percent is your AFQT.</li>
+          <li>Tell a recruiter a practice percent is your AFQT or a Mechanical, Administrative, General, or Electronics line score.</li>
         </ul>
       </div>
     </div>
@@ -654,10 +710,46 @@ window.TOPICS = {
 };
 
 window.MAGE = [
-  { id: "M", name: "Mechanical", parts: "Arithmetic Reasoning, Auto & Shop, Mechanical Comprehension, and Verbal Expression (Word Knowledge + Paragraph Comprehension)" },
-  { id: "A", name: "Administrative", parts: "Mathematics Knowledge and Verbal Expression" },
-  { id: "G", name: "General", parts: "Arithmetic Reasoning and Verbal Expression" },
-  { id: "E", name: "Electronics", parts: "Arithmetic Reasoning, Electronics Information, General Science, and Mathematics Knowledge" }
+  {
+    id: "M",
+    name: "Mechanical",
+    parts: "Arithmetic Reasoning, Auto & Shop, Mechanical Comprehension, and Verbal Expression (Word Knowledge + Paragraph Comprehension)",
+    inputs: [
+      { id: "ar", label: "Arithmetic Reasoning", topics: ["ar"] },
+      { id: "as", label: "Auto & Shop", topics: ["auto", "shop"] },
+      { id: "mc", label: "Mechanical Comprehension", topics: ["mc"] },
+      { id: "ve", label: "Verbal Expression", topics: ["wk", "pc"] }
+    ]
+  },
+  {
+    id: "A",
+    name: "Administrative",
+    parts: "Mathematics Knowledge and Verbal Expression",
+    inputs: [
+      { id: "ve", label: "Verbal Expression", topics: ["wk", "pc"] },
+      { id: "mk", label: "Mathematics Knowledge", topics: ["mk"] }
+    ]
+  },
+  {
+    id: "G",
+    name: "General",
+    parts: "Arithmetic Reasoning and Verbal Expression",
+    inputs: [
+      { id: "ve", label: "Verbal Expression", topics: ["wk", "pc"] },
+      { id: "ar", label: "Arithmetic Reasoning", topics: ["ar"] }
+    ]
+  },
+  {
+    id: "E",
+    name: "Electronics",
+    parts: "Arithmetic Reasoning, Electronics Information, General Science, and Mathematics Knowledge",
+    inputs: [
+      { id: "ar", label: "Arithmetic Reasoning", topics: ["ar"] },
+      { id: "mk", label: "Mathematics Knowledge", topics: ["mk"] },
+      { id: "ei", label: "Electronics Information", topics: ["ei"] },
+      { id: "gs", label: "General Science", topics: ["gs"] }
+    ]
+  }
 ];
 
 window.FACTS = {
@@ -668,6 +760,84 @@ window.FACTS = {
   afqtPage: "https://www.airforce.com/asvab",
   catPage: "https://www.officialasvab.com/applicants/what-to-expect/",
   scorePage: "https://www.officialasvab.com/applicants/cat-asvab/"
+};
+
+// Line scores from DAFECD, 31 October 2025, Attachment 4 (MAGE percentiles).
+// A composite shared by several jobs is one gate with a level per minimum.
+window.CAREERS = {
+  asOf: "31 October 2025",
+  directory: "Department of the Air Force Enlisted Classification Directory, Attachment 4",
+  sourceUrl: "https://tmd.texas.gov/Data/Sites/1/media/tmd-jobs/ang-dsg-vacancy/fy26/quarter-1/5763-dafecd--31-october-25-v2.5-final.pdf",
+  tracks: [
+    {
+      id: "flight",
+      name: "Flight crew",
+      summary: "Enlisted aircrew. Mobility and special-mission flying jobs share a Mechanical minimum. Multi-domain aircrew uses Electronics. Executive airlift needs Mechanical and Administrative together, and the major command sets hiring.",
+      jobs: [
+        {
+          afsc: "1A1X2",
+          title: "Mobility Force Aviator",
+          detail: "Loadmaster, boom operator, and flight engineer on mobility aircraft",
+          gates: [{ id: "M", min: 60 }]
+        },
+        {
+          afsc: "1A1X3",
+          title: "Special Mission Aviator",
+          detail: "Flight engineer, loadmaster, and aerial gunner on special-mission aircraft",
+          gates: [{ id: "M", min: 60 }]
+        },
+        {
+          afsc: "1A1X4",
+          title: "Multi-Domain Operations Aviator",
+          detail: "Airborne mission systems, sensors, and battle management",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "1A1X8",
+          title: "Executive Mission Aviator",
+          detail: "Executive airlift crew. The major command sets who can be hired",
+          gates: [{ id: "M", min: 60 }, { id: "A", min: 50 }]
+        }
+      ]
+    },
+    {
+      id: "avionics",
+      name: "Avionics",
+      summary: "Flightline integrated avionics uses an Electronics minimum of 65. The avionics test station uses 70.",
+      jobs: [
+        {
+          afsc: "2A3X4",
+          title: "Fighter Aircraft Integrated Avionics",
+          detail: "A-10, U-2, F-15, and F-16 avionics",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A3X5",
+          title: "Advanced Fighter Aircraft Integrated Avionics",
+          detail: "F-22 and F-35 avionics",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A9X4",
+          title: "Heavy Aircraft Integrated Avionics",
+          detail: "Airlift, bomber, tanker, vertical-lift, and special-mission avionics",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A2X1",
+          title: "MHU-139 Electrical, Environmental and Avionics Technician",
+          detail: "Communication, navigation, and mission systems on the MHU-139",
+          gates: [{ id: "E", min: 65 }]
+        },
+        {
+          afsc: "2A0X1",
+          title: "Avionics Test Station, Components, and Electronic Warfare Systems",
+          detail: "Bench test stations, avionics components, and electronic warfare systems",
+          gates: [{ id: "E", min: 70 }]
+        }
+      ]
+    }
+  ]
 };
 
 window.STUDY_NOTES = {
@@ -3838,6 +4008,132 @@ window.BANK = [
     save(state);
   }
 
+  function topicMetaMap() {
+    const map = {};
+    ["afqt", "technical"].forEach((exam) => {
+      topicsFor(exam).forEach((topic) => {
+        map[topic.id] = { ...topic, exam };
+      });
+    });
+    return map;
+  }
+
+  function careerSnapshot(state) {
+    const catalog = global.CAREERS;
+    const mage = global.MAGE || [];
+    const byCode = {};
+    mage.forEach((row) => { byCode[row.id] = row; });
+    const meta = topicMetaMap();
+    const pass = spec("afqt").pass;
+    const masteryBag = state.mastery || {};
+
+    function peek(id) {
+      const row = masteryBag[id];
+      const seen = row && row.seen ? row.seen : 0;
+      return { seen, p: seen ? row.p : null };
+    }
+
+    function measure(comp) {
+      const inputs = comp.inputs.map((input) => {
+        const topics = input.topics.map((id) => {
+          const topic = meta[id];
+          const score = peek(id);
+          return {
+            id,
+            label: topic.label,
+            short: topic.short,
+            exam: topic.exam,
+            seen: score.seen,
+            p: score.p
+          };
+        });
+        const measuredTopics = topics.filter((topic) => topic.seen > 0);
+        const complete = topics.length > 0 && measuredTopics.length === topics.length;
+        const p = measuredTopics.length
+          ? measuredTopics.reduce((sum, topic) => sum + topic.p, 0) / measuredTopics.length
+          : null;
+        return {
+          id: input.id,
+          label: input.label,
+          topics,
+          p,
+          complete,
+          measured: measuredTopics.length
+        };
+      });
+      const completeInputs = inputs.filter((input) => input.complete);
+      const startedInputs = inputs.filter((input) => input.measured);
+      const practice = completeInputs.length
+        ? completeInputs.reduce((sum, input) => sum + input.p, 0) / completeInputs.length
+        : null;
+      const startedPractice = startedInputs.length
+        ? startedInputs.reduce((sum, input) => sum + input.p, 0) / startedInputs.length
+        : null;
+      const allTopics = inputs.flatMap((input) => input.topics);
+      const below = allTopics
+        .filter((topic) => topic.seen && topic.p < pass - 1e-9)
+        .sort((a, b) => a.p - b.p);
+      const partialMissing = inputs.flatMap((input) => (
+        input.measured && !input.complete ? input.topics.filter((topic) => !topic.seen) : []
+      ));
+      const missing = allTopics.filter((topic) => !topic.seen);
+      const gap = below[0] || partialMissing[0] || missing[0] || null;
+      let status = "empty";
+      if (allTopics.length && allTopics.every((topic) => topic.seen && topic.p >= pass - 1e-9)) status = "ready";
+      else if (allTopics.some((topic) => topic.seen)) status = missing.length ? "partial" : "short";
+      return {
+        id: comp.id,
+        name: comp.name,
+        inputs,
+        practice,
+        startedPractice,
+        status,
+        gap,
+        measuredInputs: completeInputs.length,
+        inputCount: inputs.length
+      };
+    }
+
+    const measured = {};
+    mage.forEach((comp) => { measured[comp.id] = measure(comp); });
+
+    const tracks = catalog.tracks.map((track) => {
+      const gates = [];
+      const index = {};
+      track.jobs.forEach((job) => {
+        job.gates.forEach((gate) => {
+          if (!index[gate.id]) {
+            index[gate.id] = { ...measured[gate.id], levels: [] };
+            gates.push(index[gate.id]);
+          }
+          const group = index[gate.id];
+          let level = group.levels.find((row) => row.min === gate.min);
+          if (!level) {
+            level = { min: gate.min, jobs: [] };
+            group.levels.push(level);
+          }
+          level.jobs.push({
+            afsc: job.afsc,
+            title: job.title,
+            detail: job.detail,
+            also: job.gates
+              .filter((other) => other.id !== gate.id)
+              .map((other) => `${byCode[other.id].name} ${other.min}`)
+          });
+        });
+      });
+      return { id: track.id, name: track.name, summary: track.summary, gates };
+    });
+
+    return {
+      asOf: catalog.asOf,
+      directory: catalog.directory,
+      sourceUrl: catalog.sourceUrl,
+      pass,
+      tracks
+    };
+  }
+
   function readiness(state, exam) {
     const list = topicMasteryList(state, exam);
     const totalSeen = list.reduce((s, t) => s + t.seen, 0);
@@ -3863,7 +4159,8 @@ window.BANK = [
     STUDY_N,
     load, save, reset, bank, byId, topicsFor, spec, plan,
     startExam, grade, commitExam, studyDeck, recordStudy,
-    topicMasteryList, weakTopics, workList, readiness, attempts, scramble, shuffle
+    topicMasteryList, weakTopics, workList, readiness, attempts, scramble, shuffle,
+    careerSnapshot
   };
 })(window);
 
@@ -3996,17 +4293,129 @@ window.BANK = [
     return "";
   }
 
+  function inputChip(input, pass) {
+    let cls = "";
+    let text = "no score";
+    if (input.measured) {
+      const onTrack = input.complete && input.topics.every((topic) => topic.p >= pass - 1e-9);
+      cls = onTrack ? " ok" : " needs";
+      text = input.topics.length === 1
+        ? `${pct(input.p)}%`
+        : input.topics.map((topic) => topic.seen ? `${topic.short} ${pct(topic.p)}%` : `${topic.short} —`).join(" · ");
+    }
+    return `<span class="chip${cls}">${esc(input.label)} ${esc(text)}</span>`;
+  }
+
+  function gateSentence(gate, target) {
+    if (gate.status === "empty") {
+      return `Feeds this composite: ${gate.inputs.map((input) => input.label).join(", ")}.`;
+    }
+    if (gate.status === "ready") {
+      return `Every subtest behind ${gate.name} is at the ${target}% drill target.`;
+    }
+    const missing = gate.inputs.flatMap((input) => input.topics).filter((topic) => !topic.seen);
+    const bits = [];
+    if (gate.gap && gate.gap.seen) bits.push(`${gate.gap.label} is the lowest measured subtest`);
+    if (missing.length) bits.push(`Still open: ${missing.map((topic) => topic.label).join(", ")}`);
+    return `${bits.join(". ")}.`;
+  }
+
+  function attemptNote(grade) {
+    if (!grade || !grade.byTopic) return "";
+    const used = new Set();
+    window.CAREERS.tracks.forEach((track) => {
+      track.jobs.forEach((job) => {
+        job.gates.forEach((gate) => {
+          const comp = window.MAGE.find((row) => row.id === gate.id);
+          comp.inputs.forEach((input) => input.topics.forEach((id) => used.add(id)));
+        });
+      });
+    });
+    const hit = Object.entries(grade.byTopic).filter(([id]) => used.has(id));
+    if (!hit.length) {
+      const names = Object.keys(grade.byTopic).map(topicLabel).join(", ");
+      return `This attempt covered ${names}. The line-score board draws on the other subtests.`;
+    }
+    const line = hit.map(([id, v]) => `${topicLabel(id)} ${v.correct} of ${v.seen}`).join(", ");
+    return `This attempt: ${line}.`;
+  }
+
+  function standardsBoard(grade) {
+    const snap = Engine.careerSnapshot(state);
+    const target = pct(snap.pass);
+    const note = attemptNote(grade);
+    const facts = window.FACTS;
+    return `
+      <section class="panel standards">
+        <p class="kicker">Line scores</p>
+        <h2>Flight crew and avionics</h2>
+        <p>The numbers are the Air Force percentile minimums for these enlisted jobs, from the classification directory of ${esc(snap.asOf)}. Each bar is running practice on the subtests behind that composite, filled toward the ${target}% drill target.</p>
+        ${note ? `<p>${esc(note)}</p>` : ""}
+        <div class="grid-2">
+          ${snap.tracks.map((track) => `
+            <article class="track">
+              <h3>${esc(track.name)}</h3>
+              <p class="fine">${esc(track.summary)}</p>
+              ${track.gates.map((gate) => {
+                const shown = gate.measuredInputs === gate.inputCount ? gate.practice : gate.startedPractice;
+                const width = shown == null ? 0 : Math.min(100, Math.round((shown / snap.pass) * 100));
+                const practiceLine = gate.measuredInputs === gate.inputCount
+                  ? `${pct(gate.practice)}% across all ${gate.inputCount} inputs`
+                  : shown == null
+                    ? "No practice on these subtests yet"
+                    : `${pct(shown)}% on subtests tried · ${gate.measuredInputs} of ${gate.inputCount} inputs complete`;
+                const drill = gate.status === "ready" || !gate.gap
+                  ? ""
+                  : `<div class="btn-row"><a class="btn" href="#/exam/${gate.gap.exam}/section/${gate.gap.id}">Drill ${esc(gate.gap.short)}</a></div>`;
+                return `
+                  <div class="gate ${esc(gate.status)}">
+                    <div class="gate-top">
+                      <div class="std-mins">
+                        ${gate.levels.map((level) => `
+                          <div class="std-min">
+                            <b>${level.min}</b>
+                            <span>${esc(gate.id)} minimum</span>
+                          </div>`).join("")}
+                      </div>
+                      <div>
+                        <strong>${esc(gate.name)}</strong>
+                        <div class="fine">${esc(practiceLine)}</div>
+                      </div>
+                    </div>
+                    <div class="bar" role="img" aria-label="${esc(gate.name)} practice, ${esc(practiceLine)}, drill target ${target}%">
+                      <i style="width:${width}%"></i>
+                    </div>
+                    <div class="chips">${gate.inputs.map((input) => inputChip(input, snap.pass)).join("")}</div>
+                    ${gate.levels.map((level) => `
+                      ${gate.levels.length > 1 ? `<p class="meta">Minimum ${level.min}</p>` : ""}
+                      <ul class="gate-jobs">
+                        ${level.jobs.map((job) => `
+                          <li>
+                            <strong>${esc(job.afsc)}</strong> ${esc(job.title)}
+                            <span class="fine"> — ${esc(job.detail)}${job.also.length ? `. Also ${esc(job.also.join(" and "))}` : ""}</span>
+                          </li>`).join("")}
+                      </ul>`).join("")}
+                    ${drill}
+                    <p class="fine">${esc(gateSentence(gate, target))}</p>
+                  </div>`;
+              }).join("")}
+            </article>`).join("")}
+        </div>
+        <p class="fine">Source: ${esc(snap.directory)}. A recruiter uses the edition in force when you join. The AFQT floor on the Air Force recruiting page is ${facts.afqtHs} for a high-school diploma and ${facts.afqtGed} for a GED. Medical standards, vision, citizenship, and a background check sit alongside the line score. <a href="${esc(snap.sourceUrl)}">Classification directory, ${esc(snap.asOf)}</a></p>
+      </section>`;
+  }
+
   function renderHome() {
     const afqt = Engine.readiness(state, "afqt");
     const tech = Engine.readiness(state, "technical");
     const last = state.history[state.history.length - 1];
     const facts = window.FACTS;
     view().innerHTML = `
-      <section class="hero">
+      <div class="opening">
         <div class="hero-copy">
           <p class="kicker">Unofficial Air Force enlistment study</p>
           <h1>Practice the ASVAB the way the Air Force uses the score.</h1>
-          <p class="lede">The AFQT form drills the four subtests that become your enlistment percentile. The technical form drills the rest of the battery, including the subtests behind Air Force job composites. After every attempt: a debrief, a short study round, then a retest aimed at what you missed.</p>
+          <p class="lede">The AFQT form drills the four subtests that become your enlistment percentile. The technical form drills the rest of the battery, including the subtests behind Air Force job composites. The board under this title tracks flight crew and avionics against the published line scores.</p>
           <div class="btn-row">
             ${session && !session.submitted ? `<a class="btn primary" href="#/take">Resume ${esc(examTitle(session.exam))}</a>` : ""}
             <a class="btn primary" href="#/exam/afqt/full">AFQT form</a>
@@ -4018,7 +4427,8 @@ window.BANK = [
           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdHlsaXplZCBuaWdodCBmbGlnaHQgbGluZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDIwODE0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjMDYyNDU0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBBM0E3OCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JvdW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwQzFDMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDcxMDE4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjc2t5KSIvPgogIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjEyMCIgcj0iMzYiIGZpbGw9IiNFN0VFRjYiIG9wYWNpdHk9IjAuOSIvPgogIDxjaXJjbGUgY3g9IjE2OCIgY3k9IjExMiIgcj0iMzAiIGZpbGw9IiMwNjI0NTQiLz4KICA8ZyBmaWxsPSIjRDVERUU4IiBvcGFjaXR5PSIwLjg1Ij4KICAgIDxjaXJjbGUgY3g9Ijg2MCIgY3k9IjkwIiByPSIxLjYiLz4KICAgIDxjaXJjbGUgY3g9IjkxMCIgY3k9IjE0MCIgcj0iMS40Ii8+CiAgICA8Y2lyY2xlIGN4PSI5ODAiIGN5PSI3MCIgcj0iMS44Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDQwIiBjeT0iMTYwIiByPSIxLjMiLz4KICAgIDxjaXJjbGUgY3g9Ijc2MCIgY3k9IjYwIiByPSIxLjIiLz4KICA8L2c+CiAgPHBhdGggZD0iTS0yMCA0MzAgQyAxODAgMzkwLCA0MjAgNDcwLCA3NjAgNDIwIFMgMTIyMCAzNjAsIDEyNDAgNDEwIEwgMTI0MCA4MDAgTCAtMjAgODAwIFoiIGZpbGw9InVybCgjZ3JvdW5kKSIvPgogIDxwYXRoIGQ9Ik00MzAgNDcwIEw3NzAgNDcwIEw5ODAgNzYwIEwyMjAgNzYwIFoiIGZpbGw9IiMxMjFBMjQiLz4KICA8ZyBzdHJva2U9IiNGNEY3RkIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjg1Ij4KICAgIDxsaW5lIHgxPSI2MDAiIHkxPSI1MDAiIHgyPSI2MDAiIHkyPSI1MzAiLz4KICAgIDxsaW5lIHgxPSI2MDAiIHkxPSI1NjAiIHgyPSI2MDAiIHkyPSI2MDAiLz4KICAgIDxsaW5lIHgxPSI2MDAiIHkxPSI2MzAiIHgyPSI2MDAiIHkyPSI2ODAiLz4KICAgIDxsaW5lIHgxPSI2MDAiIHkxPSI3MTAiIHgyPSI2MDAiIHkyPSI3NTAiLz4KICA8L2c+CiAgPGcgZmlsbD0iI0U4QjkzMSI+CiAgICA8Y2lyY2xlIGN4PSI0NTUiIGN5PSI0OTAiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjUwMCIgY3k9IjUzMCIgcj0iMyIvPgogICAgPGNpcmNsZSBjeD0iNTQ1IiBjeT0iNTgwIiByPSIzLjIiLz4KICAgIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjcwMCIgcj0iMy40Ii8+CiAgICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSI2NDAiIHI9IjMuMiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjRjRGN0ZCIj4KICAgIDxjaXJjbGUgY3g9Ijc0NSIgY3k9IjQ5MCIgcj0iMyIvPgogICAgPGNpcmNsZSBjeD0iNzAwIiBjeT0iNTMwIiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSI2NTUiIGN5PSI1ODAiIHI9IjMuMiIvPgogICAgPGNpcmNsZSBjeD0iOTUwIiBjeT0iNzAwIiByPSIzLjQiLz4KICAgIDxjaXJjbGUgY3g9IjkwMCIgY3k9IjY0MCIgcj0iMy4yIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMCwzOTApIj4KICAgIDxwYXRoIGQ9Ik0tMjAwIDYgQy0xNzAgLTE4IC00MCAtMjIgODAgLTE2IEwxNzAgLTggTDE5OCAyIEwxNjggMTIgQzQwIDIwIC05MCAxOCAtMTkwIDEyIFoiIGZpbGw9IiNENURFRTgiLz4KICAgIDxwYXRoIGQ9Ik0tMTcwIC00IEwtMjE0IC03OCBMLTEzMiAtOCBaIiBmaWxsPSIjRDVERUU4Ii8+CiAgICA8cGF0aCBkPSJNLTQwIDggTDU1IDE0IEwtMTAgNDYgWiIgZmlsbD0iIzlCQjBDNCIvPgogICAgPHBhdGggZD0iTTQ4IC0xNiBDNzggLTQwIDExOCAtMzIgMTI4IC0xMiBMNjIgLTEwIFoiIGZpbGw9IiM4RkI0RTgiLz4KICAgIDxyZWN0IHg9Ii0xODgiIHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjIiIGZpbGw9IiM4QUEwQjgiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Stylized night flight line, original artwork">
           <div class="photo-caption">Original artwork. Not an Air Force photograph or insignia.</div>
         </div>
-      </section>
+        ${standardsBoard()}
+      </div>
       <div class="grid-stats">
         <div class="stat"><b>${pct(afqt.pct)}%</b><span>AFQT practice</span></div>
         <div class="stat"><b>${pct(tech.pct)}%</b><span>Technical practice</span></div>
@@ -4039,7 +4449,7 @@ window.BANK = [
       <section class="panel stack">
         <h2>What the Air Force does with the score</h2>
         <p>The AFQT is a percentile from 1 to 99, built from standard scores on Arithmetic Reasoning, Mathematics Knowledge, and Verbal Expression (Word Knowledge and Paragraph Comprehension). It is not the percent you got right. On the Air Force recruiting page, a high-school senior or graduate needs an AFQT of at least ${facts.afqtHs}. A GED holder needs at least ${facts.afqtGed}. Officers take the AFOQT instead. Scores can be used for enlistment for up to ${facts.scoreYears} years. Retest rule published there: ${esc(facts.retest)}</p>
-        <p>Job matching uses four composites called MAGE. The Air Force page lists the subtests in each one. It does not publish a raw-score formula, and this app does not invent one.</p>
+        <p>Job matching uses four composites called MAGE. The Air Force page lists the subtests in each one. It does not publish a raw-score formula, and this app does not invent one. The flight-crew and avionics board uses those same subtests as a practice readout next to the published percentile.</p>
         <table class="mage">
           <thead><tr><th>Composite</th><th>Subtests named by the Air Force</th></tr></thead>
           <tbody>
@@ -4380,6 +4790,7 @@ window.BANK = [
           <p>${afqtNote}</p>
         </div>
       </section>
+      ${standardsBoard(g)}
       <section class="panel stack">
         <h2>Subtest debrief</h2>
         <p class="fine">Bars are percent correct on this attempt only. The study round opens on the lowest ones.</p>
@@ -4560,6 +4971,7 @@ window.BANK = [
       <p class="kicker">Mastery</p>
       <h1 class="on-dark">What the next form will emphasize</h1>
       <p class="lede on-dark">Each subtest keeps a running estimate, not just the last score. Misses drop it. Correct answers move it up more slowly. Focused forms draw more items from the low bars. Full forms still cover every subtest on that form. “Strong practice” means the estimate is high and a full form has hit the 70% drill target. It does not mean an AFQT of 70.</p>
+      ${standardsBoard()}
       <div class="grid-2 stack">${block("afqt")}${block("technical")}</div>
       <div class="btn-row">
         <button type="button" class="btn danger" id="wipe">Reset progress on this browser</button>
@@ -4602,10 +5014,24 @@ window.BANK = [
           <li>High-school senior or graduate: minimum AFQT ${facts.afqtHs}. GED: minimum AFQT ${facts.afqtGed}. Published on the Air Force ASVAB page. Recruiters apply the standard in force when you join.</li>
           <li>AFQT is a percentile. Verbal Expression is formed from Word Knowledge and Paragraph Comprehension, then used with Arithmetic Reasoning and Mathematics Knowledge.</li>
           <li>MAGE composites, and the subtests in each, are listed on that same Air Force page and on the home screen here.</li>
+          <li>Flight crew and avionics minimums below are MAGE percentiles from the ${esc(window.CAREERS.directory)}, edition of ${esc(window.CAREERS.asOf)}. The home screen and the results page place running practice on the feeding subtests next to those minimums. Practice here stays a drill estimate. The percentile comes from a proctored ASVAB.</li>
           <li>Retest: ${esc(facts.retest)} Scores may be used for enlistment for up to ${facts.scoreYears} years.</li>
           <li>PiCAT is the unproctored CAT-ASVAB: no per-subtest time limit and no tryout items. A proctored confirmation comes later.</li>
         </ul>
-        <p><a href="${facts.afqtPage}">Air Force ASVAB page</a> · <a href="${facts.catPage}">Official ASVAB — what to expect</a> · <a href="${facts.scorePage}">Official ASVAB — CAT timing and scoring</a></p>
+        <h3>Flight crew and avionics line scores</h3>
+        <table>
+          <thead><tr><th>Path</th><th>AFSC</th><th>Career field</th><th>Minimum</th></tr></thead>
+          <tbody>
+            ${window.CAREERS.tracks.map((track) => track.jobs.map((job) => {
+              const req = job.gates.map((gate) => {
+                const name = window.MAGE.find((row) => row.id === gate.id).name;
+                return `${name} ${gate.min}`;
+              }).join(" and ");
+              return `<tr><td>${esc(track.name)}</td><td>${esc(job.afsc)}</td><td>${esc(job.title)}</td><td>${esc(req)}</td></tr>`;
+            }).join("")).join("")}
+          </tbody>
+        </table>
+        <p><a href="${facts.afqtPage}">Air Force ASVAB page</a> · <a href="${facts.catPage}">Official ASVAB — what to expect</a> · <a href="${facts.scorePage}">Official ASVAB — CAT timing and scoring</a> · <a href="${esc(window.CAREERS.sourceUrl)}">Classification directory, ${esc(window.CAREERS.asOf)}</a></p>
         <p class="fine">Question stems in this app are original. They are not retired ASVAB items and not copied from commercial practice books. Diagrams were drawn for this project. Study design follows the same loop as a squadron-style practice exam: delayed feedback on the form, immediate explanation in the study round, weak-topic oversampling, and a simple spaced-repetition schedule so missed items return.</p>
       </section>`;
   }
