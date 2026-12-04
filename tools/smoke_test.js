@@ -131,4 +131,43 @@ var asInput = partialM.inputs.filter(function (input) { return input.id === "as"
 if (asInput.complete) fail("auto and shop both required");
 if (!partialM.gap || partialM.gap.id !== "auto") fail("partial auto and shop should drill auto, got " + (partialM.gap && partialM.gap.id));
 
-print("smoke ok " + window.BANK.length + " items, repair " + repair.questions.length);
+var fundState = Engine.reset();
+var fundPlan = Engine.plan("technical", "fundamentals", null, fundState);
+if (fundPlan.n !== 20) fail("fundamentals plan " + fundPlan.n);
+var fund = Engine.startExam(fundState, "technical", "fundamentals");
+if (fund.questions.length !== 20) fail("fundamentals length " + fund.questions.length);
+if (fund.duration !== 1080000) fail("fundamentals clock " + fund.duration);
+var fundCounts = { ei: 0, auto: 0, shop: 0, mc: 0 };
+fund.questions.forEach(function (q) {
+  if (!Object.prototype.hasOwnProperty.call(fundCounts, q.topic)) fail("fundamentals leaked " + q.topic);
+  fundCounts[q.topic] += 1;
+});
+if (fundCounts.ei !== 6 || fundCounts.auto !== 4 || fundCounts.shop !== 4 || fundCounts.mc !== 6) {
+  fail("fundamentals counts " + JSON.stringify(fundCounts));
+}
+var afqtAsFund = Engine.plan("afqt", "fundamentals", null, Engine.reset());
+if (afqtAsFund.n !== 32) fail("afqt fundamentals should stay the full form");
+var sh01 = window.BANK.filter(function (q) { return q.id === "SH01"; })[0];
+if (!sh01 || sh01.choices[sh01.answer] !== "Cross-head tip") fail("SH01 key");
+if (sh01.why.toLowerCase().indexOf("crosscut") < 0) fail("SH01 why should name the saw");
+var sh01Choices = sh01.choices.join(" ").toLowerCase();
+if (sh01Choices.indexOf("crosscut") >= 0 || sh01Choices.indexOf("cross cut") >= 0) fail("SH01 choice labeled crosscut");
+if (Engine.clipsFor("shop", { seen: 4, correct: 1 }, { mastery: {} }).length !== 2) fail("shop clips when under target");
+if (Engine.clipsFor("shop", { seen: 4, correct: 3 }, { mastery: {} }).length !== 0) fail("shop clips when on target");
+if (Engine.clipsFor("gs", { seen: 4, correct: 0 }, { mastery: {} }).length !== 0) fail("no gs clips");
+["auto", "shop", "ei", "mc"].forEach(function (id) {
+  var list = window.VIDEOS[id] || [];
+  if (list.length < 1) fail(id + " missing videos");
+  list.forEach(function (clip) {
+    if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+/.test(clip.url)) fail(id + " bad url " + clip.url);
+  });
+});
+var missedShop = Engine.reset();
+var shopMiss = Engine.startExam(missedShop, "technical", "section", "shop");
+shopMiss.questions.forEach(function (q, i) { shopMiss.answers[i] = (q.answer + 1) % 4; });
+var shopGrade = Engine.commitExam(missedShop, shopMiss);
+var shopDeck = Engine.studyDeck(missedShop, "technical", shopGrade);
+var shopNote = (shopDeck.notes || []).filter(function (n) { return n.topic === "shop"; })[0];
+if (!shopNote || !shopNote.clips || shopNote.clips.length !== 2) fail("study note should offer shop clips after a miss");
+
+print("smoke ok " + window.BANK.length + " items, repair " + repair.questions.length + ", fundamentals " + fund.questions.length);

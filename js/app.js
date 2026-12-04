@@ -109,7 +109,19 @@
     }
     if (h.mode === "repair") return "Weak areas";
     if (h.mode === "focused") return "Focused";
+    if (h.mode === "fundamentals") return "Fundamentals";
     return "Full form";
+  }
+  function clipHtml(clips, topicId) {
+    if (!clips || !clips.length) return "";
+    const caption = topicId === "shop"
+      ? `<p class="fine">This clip calls the Phillips tip a cross slot. That is the cross-head tip. A crosscut is the wood saw.</p>`
+      : "";
+    return `${caption}${clips.map((clip) => `
+      <a class="clip" href="${esc(clip.url)}" target="_blank" rel="noopener">
+        <span><b>${esc(clip.title)}</b><span class="fine">${esc(clip.source)} · ${clip.minutes} min · ${esc(topicLabel(topicId))}</span></span>
+        <span>Watch</span>
+      </a>`).join("")}`;
   }
   function needsWork(topic, exam) {
     return topic.seen > 0 && topic.p < window.EXAMS[exam].pass - 1e-9;
@@ -249,11 +261,12 @@
         <div class="hero-copy">
           <p class="kicker">Unofficial Air Force enlistment study</p>
           <h1>Practice the ASVAB the way the Air Force uses the score.</h1>
-          <p class="lede">The AFQT form drills the four subtests that become your enlistment percentile. The technical form drills the rest of the battery, including the subtests behind Air Force job composites. The board under this title tracks flight crew and avionics against the published line scores.</p>
+          <p class="lede">The current form is auto, electrical, and mechanical: Electronics Information, Auto Information, Shop Information, and Mechanical Comprehension. The AFQT form is still here for the four subtests that become the enlistment percentile. After you submit, a short video follows any of those four that lands under the 70% study target. The board under this title tracks flight crew and avionics against the published line scores.</p>
           <div class="btn-row">
             ${session && !session.submitted ? `<a class="btn primary" href="#/take">Resume ${esc(examTitle(session.exam))}</a>` : ""}
-            <a class="btn primary" href="#/exam/afqt/full">AFQT form</a>
-            <a class="btn" href="#/exam/technical/full">Technical form</a>
+            <a class="btn ${session && !session.submitted ? "" : "primary"}" href="#/exam/technical/fundamentals">Auto, electrical, and mechanical</a>
+            <a class="btn" href="#/exam/afqt/full">AFQT form</a>
+            <a class="btn ghost" href="#/exam/technical/full">Full technical form</a>
             <a class="btn ghost" href="#/progress">Mastery</a>
           </div>
         </div>
@@ -272,7 +285,7 @@
       <div class="cycle">
         <div><em>01</em><strong>Simulate</strong> A fixed practice form. No hints until you submit. No calculator.</div>
         <div><em>02</em><strong>Debrief</strong> Score by subtest. Every miss comes with the reason.</div>
-        <div><em>03</em><strong>Study round</strong> Notes on the weak subtests, then retrieval with an explanation.</div>
+        <div><em>03</em><strong>Study round</strong> Notes on the weak subtests, a short video when auto, electrical, or mechanical is under 70%, then retrieval.</div>
         <div><em>04</em><strong>Retest</strong> Drill one weak subtest, or take a weak-area subtest that leaves out the ones already on track.</div>
       </div>
       ${weakPanel()}
@@ -291,7 +304,7 @@
           </tbody>
         </table>
         <p class="fine">Confirm the current floor with a recruiter. The published minimum is not a promise of a job, a bonus, or a ship date.</p>
-        ${last ? `<p>Last session: <strong>${esc(examTitle(last.exam))}</strong> ${esc(attemptLabel(last))} — ${pct(last.pct)}% ${last.pass ? "met the 70% study target" : "below the 70% study target"}.</p>` : `<p class="fine">No attempts yet. Start with the AFQT form as a diagnostic.</p>`}
+        ${last ? `<p>Last session: <strong>${esc(examTitle(last.exam))}</strong> ${esc(attemptLabel(last))} — ${pct(last.pct)}% ${last.pass ? "met the 70% study target" : "below the 70% study target"}.</p>` : `<p class="fine">No attempts yet. Start with auto, electrical, and mechanical. The AFQT form is still available.</p>`}
       </section>`;
   }
 
@@ -304,6 +317,7 @@
     const focused = Engine.attempts(state, exam) > 0;
     const full = Engine.plan(exam, "full");
     const focus = Engine.plan(exam, "focused");
+    const fund = exam === "technical" ? Engine.plan(exam, "fundamentals") : null;
     return `
       <article class="exam-card">
         <img src="${img}" alt="">
@@ -313,7 +327,8 @@
           <p>${esc(meta.summary)}</p>
           <p class="fine">${esc(weakLine)}</p>
           <div class="btn-row">
-            <a class="btn primary" href="#/exam/${exam}/full">Full ${full.n} / ${formatSpan(full.ms)}</a>
+            ${fund ? `<a class="btn primary" href="#/exam/technical/fundamentals">Fundamentals ${fund.n} / ${formatSpan(fund.ms)}</a>` : ""}
+            <a class="btn ${fund ? "" : "primary"}" href="#/exam/${exam}/full">Full ${full.n} / ${formatSpan(full.ms)}</a>
             ${focused ? `<a class="btn" href="#/exam/${exam}/focused">Focused ${focus.n} / ${formatSpan(focus.ms)}</a>` : ""}
             ${repairLink(exam)}
           </div>
@@ -412,7 +427,9 @@
 
   function renderPreExam(exam, mode, section) {
     if (!window.EXAMS[exam]) return renderHome();
-    if (!["full", "focused", "section", "repair"].includes(mode)) mode = "full";
+    const allowed = ["full", "focused", "section", "repair"];
+    if (exam === "technical") allowed.push("fundamentals");
+    if (!allowed.includes(mode)) mode = "full";
     if (mode === "focused" && Engine.attempts(state, exam) === 0) mode = "full";
     if (mode === "section" && !topicById(section)) return renderHome();
     if (mode === "section" && !Engine.topicsFor(exam).some((t) => t.id === section)) return renderHome();
@@ -426,15 +443,27 @@
       ? `${topic.short} · ${topic.label}`
       : mode === "repair"
         ? `${meta.title} weak areas`
-        : meta.title;
-    const kicker = mode === "full" ? "Practice form" : mode === "focused" ? "Focused retest" : mode === "repair" ? "Weak-area subtest" : "Subtest drill";
+        : mode === "fundamentals"
+          ? "Auto, electrical, and mechanical"
+          : meta.title;
+    const kicker = mode === "full"
+      ? "Practice form"
+      : mode === "focused"
+        ? "Focused retest"
+        : mode === "repair"
+          ? "Weak-area subtest"
+          : mode === "fundamentals"
+            ? "Fundamentals"
+            : "Subtest drill";
     const mix = mode === "section"
       ? `Official CAT-ASVAB ${esc(topic.label)} is ${esc(topic.official)} without tryout items. This drill is ${planned.n} questions at that same pace (${topic.paceSec} seconds each). Nothing from the other subtests is included.`
       : mode === "repair"
         ? `Only these subtests: ${esc(repairNames.join(", "))}. Anything already at or above the ${target}% study target is left out.`
         : mode === "focused"
           ? `This set oversamples ${esc(weak.map((t) => topicLabel(t.id)).join("; "))}, and still includes other subtests.`
-          : `Question mix follows the computerized test’s share of scored items. It is one clock, not ten separate subtest clocks.`;
+          : mode === "fundamentals"
+            ? `Twenty questions: Electronics Information 6, Auto Information 4, Shop Information 4, Mechanical Comprehension 6. General Science and Assembling Objects are left off this form. After you submit, a short video follows any of these four under the ${target}% study target. The video does not change the score.`
+            : `Question mix follows the computerized test’s share of scored items. It is one clock, not ten separate subtest clocks.`;
     if (mode === "repair" && !planned.n) {
       view().innerHTML = `
         <section class="panel">
@@ -502,7 +531,9 @@
       ? `${(topicById(session.section) || {}).short || session.section} subtest`
       : session.mode === "repair"
         ? `${examTitle(session.exam)} · weak areas`
-        : `${examTitle(session.exam)} · ${session.mode === "focused" ? "focused" : "full form"}`;
+        : session.mode === "fundamentals"
+          ? "Auto, electrical, and mechanical"
+          : `${examTitle(session.exam)} · ${session.mode === "focused" ? "focused" : "full form"}`;
     view().innerHTML = `
       <div class="exam-shell">
         <aside class="exam-side">
@@ -627,14 +658,20 @@
       ${standardsBoard(g)}
       <section class="panel stack">
         <h2>Subtest debrief</h2>
-        <p class="fine">Bars are percent correct on this attempt only. The study round opens on the lowest ones.</p>
+        <p class="fine">Bars are percent correct on this attempt only. The study round opens on the lowest ones. A video follows Electronics, Auto, Shop, or Mechanical Comprehension when that subtest is under ${target}% on this form.</p>
         <div class="topic-list">
-          ${topics.map((t) => `
+          ${topics.map((t) => {
+            const clips = ["ei", "auto", "shop", "mc"].includes(t.id)
+              ? Engine.clipsFor(t.id, { seen: t.seen, correct: t.correct }, state)
+              : [];
+            return `
             <div class="topic-row">
               <div>${esc(topicLabel(t.id))}</div>
               <div class="bar"><i style="width:${pct(t.p)}%"></i></div>
               <div>${t.correct}/${t.seen}</div>
-            </div>`).join("")}
+            </div>
+            ${clipHtml(clips, t.id)}`;
+          }).join("")}
         </div>
         <div class="btn-row">
           <a class="btn primary" href="#/study">Begin study round</a>
@@ -700,6 +737,7 @@
         <ul>${note.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         <h3>Traps</h3>
         <ul>${note.traps.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        ${entry.clips && entry.clips.length ? `<h3>Watch next</h3><p class="fine">These follow the session. Watching does not change the score.</p>${clipHtml(entry.clips, entry.topic)}` : ""}
         <div class="btn-row">
           <button type="button" class="btn primary" id="go">Quiz me</button>
         </div>

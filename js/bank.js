@@ -1947,13 +1947,13 @@ window.BANK = [
     "topic": "shop",
     "stem": "A Phillips screwdriver is recognized by its:",
     "choices": [
-      "Cross-shaped tip",
+      "Cross-head tip",
       "Single flat blade",
       "Socket on a ratchet",
       "Curved claw"
     ],
     "answer": 0,
-    "why": "Phillips is the cross recess. A flat blade is a slotted screwdriver. A claw belongs on a hammer.",
+    "why": "A Phillips screwdriver has a cross-head tip. People also call that tip a cross slot. It is not a crosscut. A crosscut saw is a wood saw that cuts across the grain. A single flat blade is a slotted screwdriver, and a claw belongs on a hammer.",
     "difficulty": 2
   },
   {
@@ -2088,7 +2088,7 @@ window.BANK = [
       "Parallel to the grain, and never across it"
     ],
     "answer": 0,
-    "why": "Crosscut teeth are shaped to slice across the grain. A rip saw is the one used with the grain.",
+    "why": "Crosscut teeth slice wood across the grain. A rip saw cuts with the grain. A crosscut saw is not a Phillips screwdriver. The screwdriver with a cross-head tip is the Phillips.",
     "difficulty": 2
   },
   {

@@ -511,6 +511,21 @@ h3 { font-size: 1.15rem; margin: 16px 0 8px; }
   min-height: 360px;
   border-top: 8px solid var(--blue);
 }
+.clip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #d5dee8;
+  border-radius: 10px;
+  margin: 8px 0;
+  background: var(--silver-2);
+  text-decoration: none;
+  color: inherit;
+}
+.clip b { display: block; }
+.clip:hover { border-color: var(--blue); }
 .tag {
   display: inline-block;
   font-family: var(--font-ui);
@@ -947,8 +962,8 @@ window.STUDY_NOTES = {
   shop: {
     title: "Shop Information",
     facts: [
-      "A Phillips screwdriver has a cross-shaped tip. A flat screwdriver has a single blade.",
-      "A hacksaw cuts metal. A crosscut saw cuts wood across the grain. A rip saw cuts with the grain.",
+      "A Phillips screwdriver has a cross-head tip. A slotted screwdriver has one flat blade. A cross-head tip is sometimes called a cross slot. It is still a screwdriver.",
+      "A hacksaw cuts metal. A crosscut saw cuts wood across the grain. A rip saw cuts with the grain. A crosscut saw is not a Phillips screwdriver.",
       "A higher sandpaper grit number is a finer grit. A center punch marks metal so a drill bit does not walk.",
       "A tap cuts internal threads. A die cuts external threads. A C-clamp holds work to the bench.",
       "A level checks horizontal and plumb. A combination square can check 90 degrees.",
@@ -956,7 +971,8 @@ window.STUDY_NOTES = {
     ],
     traps: [
       "“Higher grit” does not mean more aggressive. It means finer.",
-      "Tap and die are easy to swap. Internal threads: tap. External threads: die."
+      "Tap and die are easy to swap. Internal threads: tap. External threads: die.",
+      "Cross-head and crosscut are different tools. Cross-head is the Phillips tip. Crosscut is the wood saw."
     ]
   },
   mc: {
@@ -988,6 +1004,67 @@ window.STUDY_NOTES = {
       "Treating a mirror image as “close enough” when the marks only match after a flip the problem did not allow."
     ]
   }
+};
+
+// Free ASVAB lessons for the current focus: auto, shop tools, electronics, mechanical.
+// A clip is offered after a session only when that subtest is under the 70% study target.
+window.VIDEOS = {
+  auto: [
+    {
+      title: "Engine strokes and injection",
+      source: "ColfaxMath",
+      minutes: 2,
+      url: "https://www.youtube.com/watch?v=jl00uU8ZFYE&t=206s"
+    },
+    {
+      title: "Auto and shop practice, from the first question",
+      source: "Grammar Hero",
+      minutes: 16,
+      url: "https://www.youtube.com/watch?v=U_l5GBpCqyU&t=76s"
+    }
+  ],
+  shop: [
+    {
+      title: "Which screwdriver fits a cross-shaped screw head",
+      source: "Grammar Hero",
+      minutes: 1,
+      url: "https://www.youtube.com/watch?v=otxxSyBhZB4"
+    },
+    {
+      title: "Hand tools, fasteners, and shop safety",
+      source: "ColfaxMath",
+      minutes: 2,
+      url: "https://www.youtube.com/watch?v=jl00uU8ZFYE&t=61s"
+    }
+  ],
+  ei: [
+    {
+      title: "Parallel resistance with Ohm's law",
+      source: "Grammar Hero",
+      minutes: 1,
+      url: "https://www.youtube.com/watch?v=0Cpr4dqm8oo"
+    },
+    {
+      title: "Electronics Information practice test",
+      source: "Grammar Hero",
+      minutes: 18,
+      url: "https://www.youtube.com/watch?v=xrvlUNVCBak"
+    }
+  ],
+  mc: [
+    {
+      title: "Levers, gears, pulleys, and the usual traps",
+      source: "U.S. Military Test Prep",
+      minutes: 6,
+      url: "https://www.youtube.com/watch?v=dN4iJEaG6Dk"
+    },
+    {
+      title: "Pulleys and levers",
+      source: "Mometrix",
+      minutes: 6,
+      url: "https://www.youtube.com/watch?v=LVp5S2cILQ4&t=738s"
+    }
+  ]
 };
 
 window.BANK = [
@@ -2939,13 +3016,13 @@ window.BANK = [
     "topic": "shop",
     "stem": "A Phillips screwdriver is recognized by its:",
     "choices": [
-      "Cross-shaped tip",
+      "Cross-head tip",
       "Single flat blade",
       "Socket on a ratchet",
       "Curved claw"
     ],
     "answer": 0,
-    "why": "Phillips is the cross recess. A flat blade is a slotted screwdriver. A claw belongs on a hammer.",
+    "why": "A Phillips screwdriver has a cross-head tip. People also call that tip a cross slot. It is not a crosscut. A crosscut saw is a wood saw that cuts across the grain. A single flat blade is a slotted screwdriver, and a claw belongs on a hammer.",
     "difficulty": 2
   },
   {
@@ -3080,7 +3157,7 @@ window.BANK = [
       "Parallel to the grain, and never across it"
     ],
     "answer": 0,
-    "why": "Crosscut teeth are shaped to slice across the grain. A rip saw is the one used with the grain.",
+    "why": "Crosscut teeth slice wood across the grain. A rip saw cuts with the grain. A crosscut saw is not a Phillips screwdriver. The screwdriver with a cross-head tip is the Phillips.",
     "difficulty": 2
   },
   {
@@ -3731,6 +3808,23 @@ window.BANK = [
   function plan(exam, mode, section, state) {
     const s = spec(exam);
     if (mode === "focused") return { n: s.focusN, ms: s.focusMin * 60 * 1000, pass: s.pass };
+    if (mode === "fundamentals" && exam !== "technical") mode = "full";
+    if (mode === "fundamentals") {
+      const ids = ["ei", "auto", "shop", "mc"];
+      const share = { ei: 6, auto: 4, shop: 4, mc: 6 };
+      const topics = topicsFor("technical").filter((t) => ids.includes(t.id));
+      const counts = {};
+      let n = 0;
+      let ms = 0;
+      topics.forEach((t) => {
+        const have = bank().filter((q) => q.exam === "technical" && q.topic === t.id).length;
+        const take = Math.min(share[t.id] || 0, have);
+        counts[t.id] = take;
+        n += take;
+        ms += take * t.paceSec * 1000;
+      });
+      return { n, ms, pass: s.pass, topics, counts };
+    }
     if (mode === "section") {
       const topic = topicsFor(exam).find((t) => t.id === section);
       if (!topic) throw new Error("Unknown section");
@@ -3760,6 +3854,7 @@ window.BANK = [
   }
 
   function pick(state, exam, mode, section) {
+    if (mode === "fundamentals" && exam !== "technical") mode = "full";
     const pool = bank().filter((q) => q.exam === exam);
     const byTopic = {};
     for (const q of pool) (byTopic[q.topic] ||= []).push(q);
@@ -3795,6 +3890,25 @@ window.BANK = [
     if (mode === "section") {
       takeFrom(section, wanted);
       return picked.map(scramble);
+    }
+
+    if (mode === "fundamentals") {
+      const selected = planned.topics || [];
+      for (const t of selected) takeFrom(t.id, (planned.counts && planned.counts[t.id]) || 0);
+      const interleaved = [];
+      const buckets = {};
+      for (const q of picked) (buckets[q.topic] ||= []).push(q);
+      while (interleaved.length < picked.length) {
+        let moved = false;
+        for (const t of selected) {
+          if (buckets[t.id] && buckets[t.id].length) {
+            interleaved.push(buckets[t.id].shift());
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      return interleaved.map(scramble);
     }
 
     if (mode === "repair") {
@@ -3995,10 +4109,42 @@ window.BANK = [
     }
     missed.forEach((q) => add(q, "miss"));
     shuffle(extras).slice(0, Math.max(0, STUDY_N - deck.length)).forEach((q) => add(q, "practice"));
-    const notes = weak
-      .filter((id) => global.STUDY_NOTES[id])
-      .map((id) => ({ kind: "note", note: global.STUDY_NOTES[id], topic: id }));
+    const formPct = {};
+    for (const r of lastGrade?.results || []) {
+      formPct[r.topic] ||= { seen: 0, correct: 0 };
+      formPct[r.topic].seen += 1;
+      if (r.correct) formPct[r.topic].correct += 1;
+    }
+    const formWeak = ["ei", "auto", "shop", "mc"].filter((id) => {
+      const row = formPct[id];
+      return row && row.seen && row.correct / row.seen < 0.7 - 1e-9 && global.STUDY_NOTES[id];
+    });
+    const noteIds = formWeak.slice();
+    for (const id of weak) {
+      if (noteIds.length >= 4) break;
+      if (!noteIds.includes(id) && global.STUDY_NOTES[id]) noteIds.push(id);
+    }
+    const notes = noteIds.map((id) => ({
+      kind: "note",
+      note: global.STUDY_NOTES[id],
+      topic: id,
+      clips: clipsFor(id, formPct[id], state)
+    }));
     return { notes, items: deck.slice(0, STUDY_N), weak };
+  }
+
+  function clipsFor(topicId, formRow, state) {
+    const all = ((global.VIDEOS || {})[topicId] || []).slice(0, 2);
+    if (!all.length) return [];
+    const pass = 0.7;
+    if (formRow && formRow.seen) {
+      return formRow.correct / formRow.seen >= pass - 1e-9 ? [] : all;
+    }
+    if (state) {
+      const row = (state.mastery || {})[topicId];
+      if (row && row.seen && row.p >= pass - 1e-9) return [];
+    }
+    return all;
   }
 
   function recordStudy(state, id, topic, correct, quality) {
@@ -4158,7 +4304,7 @@ window.BANK = [
     KEY,
     STUDY_N,
     load, save, reset, bank, byId, topicsFor, spec, plan,
-    startExam, grade, commitExam, studyDeck, recordStudy,
+    startExam, grade, commitExam, studyDeck, recordStudy, clipsFor,
     topicMasteryList, weakTopics, workList, readiness, attempts, scramble, shuffle,
     careerSnapshot
   };
@@ -4275,7 +4421,19 @@ window.BANK = [
     }
     if (h.mode === "repair") return "Weak areas";
     if (h.mode === "focused") return "Focused";
+    if (h.mode === "fundamentals") return "Fundamentals";
     return "Full form";
+  }
+  function clipHtml(clips, topicId) {
+    if (!clips || !clips.length) return "";
+    const caption = topicId === "shop"
+      ? `<p class="fine">This clip calls the Phillips tip a cross slot. That is the cross-head tip. A crosscut is the wood saw.</p>`
+      : "";
+    return `${caption}${clips.map((clip) => `
+      <a class="clip" href="${esc(clip.url)}" target="_blank" rel="noopener">
+        <span><b>${esc(clip.title)}</b><span class="fine">${esc(clip.source)} · ${clip.minutes} min · ${esc(topicLabel(topicId))}</span></span>
+        <span>Watch</span>
+      </a>`).join("")}`;
   }
   function needsWork(topic, exam) {
     return topic.seen > 0 && topic.p < window.EXAMS[exam].pass - 1e-9;
@@ -4415,11 +4573,12 @@ window.BANK = [
         <div class="hero-copy">
           <p class="kicker">Unofficial Air Force enlistment study</p>
           <h1>Practice the ASVAB the way the Air Force uses the score.</h1>
-          <p class="lede">The AFQT form drills the four subtests that become your enlistment percentile. The technical form drills the rest of the battery, including the subtests behind Air Force job composites. The board under this title tracks flight crew and avionics against the published line scores.</p>
+          <p class="lede">The current form is auto, electrical, and mechanical: Electronics Information, Auto Information, Shop Information, and Mechanical Comprehension. The AFQT form is still here for the four subtests that become the enlistment percentile. After you submit, a short video follows any of those four that lands under the 70% study target. The board under this title tracks flight crew and avionics against the published line scores.</p>
           <div class="btn-row">
             ${session && !session.submitted ? `<a class="btn primary" href="#/take">Resume ${esc(examTitle(session.exam))}</a>` : ""}
-            <a class="btn primary" href="#/exam/afqt/full">AFQT form</a>
-            <a class="btn" href="#/exam/technical/full">Technical form</a>
+            <a class="btn ${session && !session.submitted ? "" : "primary"}" href="#/exam/technical/fundamentals">Auto, electrical, and mechanical</a>
+            <a class="btn" href="#/exam/afqt/full">AFQT form</a>
+            <a class="btn ghost" href="#/exam/technical/full">Full technical form</a>
             <a class="btn ghost" href="#/progress">Mastery</a>
           </div>
         </div>
@@ -4438,7 +4597,7 @@ window.BANK = [
       <div class="cycle">
         <div><em>01</em><strong>Simulate</strong> A fixed practice form. No hints until you submit. No calculator.</div>
         <div><em>02</em><strong>Debrief</strong> Score by subtest. Every miss comes with the reason.</div>
-        <div><em>03</em><strong>Study round</strong> Notes on the weak subtests, then retrieval with an explanation.</div>
+        <div><em>03</em><strong>Study round</strong> Notes on the weak subtests, a short video when auto, electrical, or mechanical is under 70%, then retrieval.</div>
         <div><em>04</em><strong>Retest</strong> Drill one weak subtest, or take a weak-area subtest that leaves out the ones already on track.</div>
       </div>
       ${weakPanel()}
@@ -4457,7 +4616,7 @@ window.BANK = [
           </tbody>
         </table>
         <p class="fine">Confirm the current floor with a recruiter. The published minimum is not a promise of a job, a bonus, or a ship date.</p>
-        ${last ? `<p>Last session: <strong>${esc(examTitle(last.exam))}</strong> ${esc(attemptLabel(last))} — ${pct(last.pct)}% ${last.pass ? "met the 70% study target" : "below the 70% study target"}.</p>` : `<p class="fine">No attempts yet. Start with the AFQT form as a diagnostic.</p>`}
+        ${last ? `<p>Last session: <strong>${esc(examTitle(last.exam))}</strong> ${esc(attemptLabel(last))} — ${pct(last.pct)}% ${last.pass ? "met the 70% study target" : "below the 70% study target"}.</p>` : `<p class="fine">No attempts yet. Start with auto, electrical, and mechanical. The AFQT form is still available.</p>`}
       </section>`;
   }
 
@@ -4470,6 +4629,7 @@ window.BANK = [
     const focused = Engine.attempts(state, exam) > 0;
     const full = Engine.plan(exam, "full");
     const focus = Engine.plan(exam, "focused");
+    const fund = exam === "technical" ? Engine.plan(exam, "fundamentals") : null;
     return `
       <article class="exam-card">
         <img src="${img}" alt="">
@@ -4479,7 +4639,8 @@ window.BANK = [
           <p>${esc(meta.summary)}</p>
           <p class="fine">${esc(weakLine)}</p>
           <div class="btn-row">
-            <a class="btn primary" href="#/exam/${exam}/full">Full ${full.n} / ${formatSpan(full.ms)}</a>
+            ${fund ? `<a class="btn primary" href="#/exam/technical/fundamentals">Fundamentals ${fund.n} / ${formatSpan(fund.ms)}</a>` : ""}
+            <a class="btn ${fund ? "" : "primary"}" href="#/exam/${exam}/full">Full ${full.n} / ${formatSpan(full.ms)}</a>
             ${focused ? `<a class="btn" href="#/exam/${exam}/focused">Focused ${focus.n} / ${formatSpan(focus.ms)}</a>` : ""}
             ${repairLink(exam)}
           </div>
@@ -4578,7 +4739,9 @@ window.BANK = [
 
   function renderPreExam(exam, mode, section) {
     if (!window.EXAMS[exam]) return renderHome();
-    if (!["full", "focused", "section", "repair"].includes(mode)) mode = "full";
+    const allowed = ["full", "focused", "section", "repair"];
+    if (exam === "technical") allowed.push("fundamentals");
+    if (!allowed.includes(mode)) mode = "full";
     if (mode === "focused" && Engine.attempts(state, exam) === 0) mode = "full";
     if (mode === "section" && !topicById(section)) return renderHome();
     if (mode === "section" && !Engine.topicsFor(exam).some((t) => t.id === section)) return renderHome();
@@ -4592,15 +4755,27 @@ window.BANK = [
       ? `${topic.short} · ${topic.label}`
       : mode === "repair"
         ? `${meta.title} weak areas`
-        : meta.title;
-    const kicker = mode === "full" ? "Practice form" : mode === "focused" ? "Focused retest" : mode === "repair" ? "Weak-area subtest" : "Subtest drill";
+        : mode === "fundamentals"
+          ? "Auto, electrical, and mechanical"
+          : meta.title;
+    const kicker = mode === "full"
+      ? "Practice form"
+      : mode === "focused"
+        ? "Focused retest"
+        : mode === "repair"
+          ? "Weak-area subtest"
+          : mode === "fundamentals"
+            ? "Fundamentals"
+            : "Subtest drill";
     const mix = mode === "section"
       ? `Official CAT-ASVAB ${esc(topic.label)} is ${esc(topic.official)} without tryout items. This drill is ${planned.n} questions at that same pace (${topic.paceSec} seconds each). Nothing from the other subtests is included.`
       : mode === "repair"
         ? `Only these subtests: ${esc(repairNames.join(", "))}. Anything already at or above the ${target}% study target is left out.`
         : mode === "focused"
           ? `This set oversamples ${esc(weak.map((t) => topicLabel(t.id)).join("; "))}, and still includes other subtests.`
-          : `Question mix follows the computerized test’s share of scored items. It is one clock, not ten separate subtest clocks.`;
+          : mode === "fundamentals"
+            ? `Twenty questions: Electronics Information 6, Auto Information 4, Shop Information 4, Mechanical Comprehension 6. General Science and Assembling Objects are left off this form. After you submit, a short video follows any of these four under the ${target}% study target. The video does not change the score.`
+            : `Question mix follows the computerized test’s share of scored items. It is one clock, not ten separate subtest clocks.`;
     if (mode === "repair" && !planned.n) {
       view().innerHTML = `
         <section class="panel">
@@ -4668,7 +4843,9 @@ window.BANK = [
       ? `${(topicById(session.section) || {}).short || session.section} subtest`
       : session.mode === "repair"
         ? `${examTitle(session.exam)} · weak areas`
-        : `${examTitle(session.exam)} · ${session.mode === "focused" ? "focused" : "full form"}`;
+        : session.mode === "fundamentals"
+          ? "Auto, electrical, and mechanical"
+          : `${examTitle(session.exam)} · ${session.mode === "focused" ? "focused" : "full form"}`;
     view().innerHTML = `
       <div class="exam-shell">
         <aside class="exam-side">
@@ -4793,14 +4970,20 @@ window.BANK = [
       ${standardsBoard(g)}
       <section class="panel stack">
         <h2>Subtest debrief</h2>
-        <p class="fine">Bars are percent correct on this attempt only. The study round opens on the lowest ones.</p>
+        <p class="fine">Bars are percent correct on this attempt only. The study round opens on the lowest ones. A video follows Electronics, Auto, Shop, or Mechanical Comprehension when that subtest is under ${target}% on this form.</p>
         <div class="topic-list">
-          ${topics.map((t) => `
+          ${topics.map((t) => {
+            const clips = ["ei", "auto", "shop", "mc"].includes(t.id)
+              ? Engine.clipsFor(t.id, { seen: t.seen, correct: t.correct }, state)
+              : [];
+            return `
             <div class="topic-row">
               <div>${esc(topicLabel(t.id))}</div>
               <div class="bar"><i style="width:${pct(t.p)}%"></i></div>
               <div>${t.correct}/${t.seen}</div>
-            </div>`).join("")}
+            </div>
+            ${clipHtml(clips, t.id)}`;
+          }).join("")}
         </div>
         <div class="btn-row">
           <a class="btn primary" href="#/study">Begin study round</a>
@@ -4866,6 +5049,7 @@ window.BANK = [
         <ul>${note.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         <h3>Traps</h3>
         <ul>${note.traps.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        ${entry.clips && entry.clips.length ? `<h3>Watch next</h3><p class="fine">These follow the session. Watching does not change the score.</p>${clipHtml(entry.clips, entry.topic)}` : ""}
         <div class="btn-row">
           <button type="button" class="btn primary" id="go">Quiz me</button>
         </div>

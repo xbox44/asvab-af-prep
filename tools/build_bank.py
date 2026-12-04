@@ -572,9 +572,9 @@ add("AU14", "auto", "Adding antifreeze to coolant:",
 
 # ---------- Shop ----------
 add("SH01", "shop", "A Phillips screwdriver is recognized by its:",
-    ["Cross-shaped tip", "Single flat blade", "Socket on a ratchet", "Curved claw"],
-    "Cross-shaped tip",
-    "Phillips is the cross recess. A flat blade is a slotted screwdriver. A claw belongs on a hammer.")
+    ["Cross-head tip", "Single flat blade", "Socket on a ratchet", "Curved claw"],
+    "Cross-head tip",
+    "A Phillips screwdriver has a cross-head tip. People also call that tip a cross slot. It is not a crosscut. A crosscut saw is a wood saw that cuts across the grain. A single flat blade is a slotted screwdriver, and a claw belongs on a hammer.")
 add("SH02", "shop", "Which saw is the usual choice for cutting metal?",
     ["Hacksaw", "Crosscut handsaw", "Rip saw", "Pruning saw"], "Hacksaw",
     "A hacksaw's fine blade cuts metal. Crosscut and rip saws are for wood. A pruning saw is for branches.")
@@ -607,7 +607,7 @@ add("SH09", "shop", "An adjustable wrench has:",
 add("SH10", "shop", "A crosscut saw is made to cut wood:",
     ["Across the grain", "Only through steel plate", "By melting it", "Parallel to the grain, and never across it"],
     "Across the grain",
-    "Crosscut teeth are shaped to slice across the grain. A rip saw is the one used with the grain.")
+    "Crosscut teeth slice wood across the grain. A rip saw cuts with the grain. A crosscut saw is not a Phillips screwdriver. The screwdriver with a cross-head tip is the Phillips.")
 add("SH11", "shop", "Why is a wrench a better choice than pliers for turning a hex nut?",
     ["Pliers tend to round off the corners", "A wrench cannot fit a hex nut", "Pliers measure torque exactly", "A wrench is only for wood"],
     "Pliers tend to round off the corners",

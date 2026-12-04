@@ -182,6 +182,23 @@
   function plan(exam, mode, section, state) {
     const s = spec(exam);
     if (mode === "focused") return { n: s.focusN, ms: s.focusMin * 60 * 1000, pass: s.pass };
+    if (mode === "fundamentals" && exam !== "technical") mode = "full";
+    if (mode === "fundamentals") {
+      const ids = ["ei", "auto", "shop", "mc"];
+      const share = { ei: 6, auto: 4, shop: 4, mc: 6 };
+      const topics = topicsFor("technical").filter((t) => ids.includes(t.id));
+      const counts = {};
+      let n = 0;
+      let ms = 0;
+      topics.forEach((t) => {
+        const have = bank().filter((q) => q.exam === "technical" && q.topic === t.id).length;
+        const take = Math.min(share[t.id] || 0, have);
+        counts[t.id] = take;
+        n += take;
+        ms += take * t.paceSec * 1000;
+      });
+      return { n, ms, pass: s.pass, topics, counts };
+    }
     if (mode === "section") {
       const topic = topicsFor(exam).find((t) => t.id === section);
       if (!topic) throw new Error("Unknown section");
@@ -211,6 +228,7 @@
   }
 
   function pick(state, exam, mode, section) {
+    if (mode === "fundamentals" && exam !== "technical") mode = "full";
     const pool = bank().filter((q) => q.exam === exam);
     const byTopic = {};
     for (const q of pool) (byTopic[q.topic] ||= []).push(q);
@@ -246,6 +264,25 @@
     if (mode === "section") {
       takeFrom(section, wanted);
       return picked.map(scramble);
+    }
+
+    if (mode === "fundamentals") {
+      const selected = planned.topics || [];
+      for (const t of selected) takeFrom(t.id, (planned.counts && planned.counts[t.id]) || 0);
+      const interleaved = [];
+      const buckets = {};
+      for (const q of picked) (buckets[q.topic] ||= []).push(q);
+      while (interleaved.length < picked.length) {
+        let moved = false;
+        for (const t of selected) {
+          if (buckets[t.id] && buckets[t.id].length) {
+            interleaved.push(buckets[t.id].shift());
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      return interleaved.map(scramble);
     }
 
     if (mode === "repair") {
@@ -446,10 +483,42 @@
     }
     missed.forEach((q) => add(q, "miss"));
     shuffle(extras).slice(0, Math.max(0, STUDY_N - deck.length)).forEach((q) => add(q, "practice"));
-    const notes = weak
-      .filter((id) => global.STUDY_NOTES[id])
-      .map((id) => ({ kind: "note", note: global.STUDY_NOTES[id], topic: id }));
+    const formPct = {};
+    for (const r of lastGrade?.results || []) {
+      formPct[r.topic] ||= { seen: 0, correct: 0 };
+      formPct[r.topic].seen += 1;
+      if (r.correct) formPct[r.topic].correct += 1;
+    }
+    const formWeak = ["ei", "auto", "shop", "mc"].filter((id) => {
+      const row = formPct[id];
+      return row && row.seen && row.correct / row.seen < 0.7 - 1e-9 && global.STUDY_NOTES[id];
+    });
+    const noteIds = formWeak.slice();
+    for (const id of weak) {
+      if (noteIds.length >= 4) break;
+      if (!noteIds.includes(id) && global.STUDY_NOTES[id]) noteIds.push(id);
+    }
+    const notes = noteIds.map((id) => ({
+      kind: "note",
+      note: global.STUDY_NOTES[id],
+      topic: id,
+      clips: clipsFor(id, formPct[id], state)
+    }));
     return { notes, items: deck.slice(0, STUDY_N), weak };
+  }
+
+  function clipsFor(topicId, formRow, state) {
+    const all = ((global.VIDEOS || {})[topicId] || []).slice(0, 2);
+    if (!all.length) return [];
+    const pass = 0.7;
+    if (formRow && formRow.seen) {
+      return formRow.correct / formRow.seen >= pass - 1e-9 ? [] : all;
+    }
+    if (state) {
+      const row = (state.mastery || {})[topicId];
+      if (row && row.seen && row.p >= pass - 1e-9) return [];
+    }
+    return all;
   }
 
   function recordStudy(state, id, topic, correct, quality) {
@@ -609,7 +678,7 @@
     KEY,
     STUDY_N,
     load, save, reset, bank, byId, topicsFor, spec, plan,
-    startExam, grade, commitExam, studyDeck, recordStudy,
+    startExam, grade, commitExam, studyDeck, recordStudy, clipsFor,
     topicMasteryList, weakTopics, workList, readiness, attempts, scramble, shuffle,
     careerSnapshot
   };

@@ -276,8 +276,8 @@ window.STUDY_NOTES = {
   shop: {
     title: "Shop Information",
     facts: [
-      "A Phillips screwdriver has a cross-shaped tip. A flat screwdriver has a single blade.",
-      "A hacksaw cuts metal. A crosscut saw cuts wood across the grain. A rip saw cuts with the grain.",
+      "A Phillips screwdriver has a cross-head tip. A slotted screwdriver has one flat blade. A cross-head tip is sometimes called a cross slot. It is still a screwdriver.",
+      "A hacksaw cuts metal. A crosscut saw cuts wood across the grain. A rip saw cuts with the grain. A crosscut saw is not a Phillips screwdriver.",
       "A higher sandpaper grit number is a finer grit. A center punch marks metal so a drill bit does not walk.",
       "A tap cuts internal threads. A die cuts external threads. A C-clamp holds work to the bench.",
       "A level checks horizontal and plumb. A combination square can check 90 degrees.",
@@ -285,7 +285,8 @@ window.STUDY_NOTES = {
     ],
     traps: [
       "“Higher grit” does not mean more aggressive. It means finer.",
-      "Tap and die are easy to swap. Internal threads: tap. External threads: die."
+      "Tap and die are easy to swap. Internal threads: tap. External threads: die.",
+      "Cross-head and crosscut are different tools. Cross-head is the Phillips tip. Crosscut is the wood saw."
     ]
   },
   mc: {
@@ -317,4 +318,65 @@ window.STUDY_NOTES = {
       "Treating a mirror image as “close enough” when the marks only match after a flip the problem did not allow."
     ]
   }
+};
+
+// Free ASVAB lessons for the current focus: auto, shop tools, electronics, mechanical.
+// A clip is offered after a session only when that subtest is under the 70% study target.
+window.VIDEOS = {
+  auto: [
+    {
+      title: "Engine strokes and injection",
+      source: "ColfaxMath",
+      minutes: 2,
+      url: "https://www.youtube.com/watch?v=jl00uU8ZFYE&t=206s"
+    },
+    {
+      title: "Auto and shop practice, from the first question",
+      source: "Grammar Hero",
+      minutes: 16,
+      url: "https://www.youtube.com/watch?v=U_l5GBpCqyU&t=76s"
+    }
+  ],
+  shop: [
+    {
+      title: "Which screwdriver fits a cross-shaped screw head",
+      source: "Grammar Hero",
+      minutes: 1,
+      url: "https://www.youtube.com/watch?v=otxxSyBhZB4"
+    },
+    {
+      title: "Hand tools, fasteners, and shop safety",
+      source: "ColfaxMath",
+      minutes: 2,
+      url: "https://www.youtube.com/watch?v=jl00uU8ZFYE&t=61s"
+    }
+  ],
+  ei: [
+    {
+      title: "Parallel resistance with Ohm's law",
+      source: "Grammar Hero",
+      minutes: 1,
+      url: "https://www.youtube.com/watch?v=0Cpr4dqm8oo"
+    },
+    {
+      title: "Electronics Information practice test",
+      source: "Grammar Hero",
+      minutes: 18,
+      url: "https://www.youtube.com/watch?v=xrvlUNVCBak"
+    }
+  ],
+  mc: [
+    {
+      title: "Levers, gears, pulleys, and the usual traps",
+      source: "U.S. Military Test Prep",
+      minutes: 6,
+      url: "https://www.youtube.com/watch?v=dN4iJEaG6Dk"
+    },
+    {
+      title: "Pulleys and levers",
+      source: "Mometrix",
+      minutes: 6,
+      url: "https://www.youtube.com/watch?v=LVp5S2cILQ4&t=738s"
+    }
+  ]
 };

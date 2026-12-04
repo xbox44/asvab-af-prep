@@ -14,6 +14,7 @@ Questions are **original**. They are not ASVAB, PiCAT, or retired-form items.
 ## What you can practice
 
 - **AFQT form** — 32 questions, 70 minutes. Word Knowledge, Paragraph Comprehension, Arithmetic Reasoning, and Mathematics Knowledge, in the same proportions as the scored computerized test. These four subtests become the enlistment percentile.
+- **Auto, electrical, and mechanical** — 20 questions. Electronics Information (6), Auto Information (4), Shop Information (4), and Mechanical Comprehension (6), at the computerized pace for those items. General Science and Assembling Objects are left off this form. After you submit, a short YouTube clip follows any of those four that scored under the 70% study target. The clip does not change the score, and it is not shown during the timed form.
 - **Technical form** — 30 questions, 30 minutes. General Science, Electronics, Auto, Shop, Mechanical Comprehension, and Assembling Objects.
 - **Subtest drills** — one area at a time (Word Knowledge, Arithmetic Reasoning, and the rest), at the official CAT-ASVAB pace. Open **Subtests** and sort by what needs work.
 - **Weak-area subtest** — after a scored attempt, a shorter set built only from subtests under the 70% study target. Subtests already on track are left out.
